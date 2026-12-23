@@ -1,0 +1,284 @@
+[
+  {
+    "name": [
+      "外板平衡",
+      "Outside ski balance"
+    ],
+    "term": "Outside Ski Balance · Stork Turns",
+    "volume": [
+      "缓坡 · 3 组，每组 8 弯",
+      "Gentle slope · 3 sets of 8 turns"
+    ],
+    "steps": [
+      [
+        "在平整宽缓坡做自然的平行弯，先让两板贴雪。",
+        "Start with normal parallel turns on a wide, gentle groomed slope. Keep both skis on the snow."
+      ],
+      [
+        "弯中逐渐减轻内脚，轻抬内板尾 1–2 秒，板尖贴雪。",
+        "At mid-turn, gradually lighten the inside foot. Lift the inside tail for 1–2 seconds while the tip brushes the snow."
+      ],
+      [
+        "换弯前放回内板，两侧轮换。做不到时先只减重。",
+        "Set the ski down before changing edges. Alternate sides. If lifting the tail is difficult, just lighten the ski."
+      ]
+    ],
+    "pass": [
+      "抬尾后外板沿原弧继续走，手臂无需挥动找平衡。",
+      "The outside ski continues along the same arc without a balancing swing of the arms."
+    ],
+    "error": [
+      "如果板头也抬起，降低抬尾幅度，重新感受脚掌中部支撑。",
+      "If the tip lifts too, lift the tail less and feel support under the middle of your foot."
+    ],
+    "video": "SpQ_JpsTyQY",
+    "caption": [
+      "SkiHQ · Stork Turns",
+      "SkiHQ · Stork Turns"
+    ],
+    "hint": [
+      "看内板尾离雪时，外板怎样继续转向。",
+      "Watch the outside ski keep turning as the inside tail lifts."
+    ],
+    "extra": "",
+    "extraLabel": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "反弓与内腿",
+      "Angulation and the inside leg"
+    ],
+    "term": "Schlopy Drill",
+    "volume": [
+      "平缓机压道 · 4 个练习弯接 4 个自然弯",
+      "Gentle groomer · 4 drill turns, then 4 normal turns"
+    ],
+    "steps": [
+      [
+        "先不拿杖，外手扶髋，内手指向前上方。",
+        "Start without poles. Rest the outside hand on your hip and reach forward and slightly up with the inside hand."
+      ],
+      [
+        "内腿缩短，感受外侧肋骨与髋部靠近。换弯交换双手。",
+        "Shorten the inside leg and feel the outside ribs move toward the hip. Switch hands at the transition."
+      ],
+      [
+        "熟悉后可让外手沿大腿轻滑，再恢复正常持杖。",
+        "Once comfortable, slide the outside hand lightly down the thigh, then return to skiing with poles."
+      ]
+    ],
+    "pass": [
+      "恢复常规手位后，内手仍在视野内，外脚的支撑不中断。",
+      "With normal hand position, the inside hand stays in view and the outside foot continues supporting you."
+    ],
+    "error": [
+      "示范采用扶髋版。避免刻意弯腰够膝盖，也不必把肩膀摆成水平。",
+      "The demo uses the hand-on-hip variation. Avoid reaching down for the knee or forcing the shoulders level."
+    ],
+    "video": "IQVOiolDJPs",
+    "caption": [
+      "HeluvaSkier · Schlopy Drill",
+      "HeluvaSkier · Schlopy Drill"
+    ],
+    "hint": [
+      "看两手何时交换，以及内手前伸时髋部如何移动。",
+      "Watch when the hands switch and how the hips move as the inside hand reaches forward."
+    ],
+    "extra": "https://effectiveskiing.com/topics/The_Schlopy_Drill",
+    "extraLabel": [
+      "Effective Skiing 动作说明",
+      "Effective Skiing drill notes"
+    ]
+  },
+  {
+    "name": [
+      "花环弯",
+      "Garlands"
+    ],
+    "term": "Garlands",
+    "volume": [
+      "平整缓坡 · 每侧 4–6 次",
+      "Smooth, gentle slope · 4–6 repetitions per side"
+    ],
+    "steps": [
+      [
+        "确认上方没有来人，从斜滑降开始，逐渐放平双板。",
+        "Check uphill for approaching skiers. Start in a traverse and gradually flatten both skis."
+      ],
+      [
+        "让板尖稍向坡下转，在完全对准滚落线前重新立刃，回到原来的横移方向。",
+        "Let the tips turn slightly downhill. Re-engage the edges before reaching the fall line and steer back across the slope."
+      ],
+      [
+        "同方向重复数次形成波浪形路线，再换另一侧。",
+        "Repeat in the same direction to trace a series of waves, then change sides."
+      ]
+    ],
+    "pass": [
+      "能逐渐改变板向，重新抓地时没有突然的横向刹车。",
+      "The skis change direction gradually and grip returns without an abrupt sideways braking movement."
+    ],
+    "error": [
+      "如果肩膀先拧动，缩小波幅，让脚踝和双腿先动。",
+      "If your shoulders turn first, make smaller waves and let the ankles and legs lead."
+    ],
+    "video": "EqISrTGj088",
+    "caption": [
+      "Deb Armstrong · Garland Ski Drill",
+      "Deb Armstrong · Garland Ski Drill"
+    ],
+    "hint": [
+      "观察放刃、板头转向和重新建立抓地的先后关系。",
+      "Watch the sequence of edge release, tip movement and renewed grip."
+    ],
+    "extra": "",
+    "extraLabel": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "屈腿释放",
+      "Release through flexion"
+    ],
+    "term": "Flexion Release",
+    "volume": [
+      "平缓机压道 · 每组 6 个连弯，练 3 组",
+      "Gentle groomer · 3 sets of 6 linked turns"
+    ],
+    "steps": [
+      [
+        "旧弯结束前逐渐收短旧外腿，让旧刃松开。",
+        "Gradually shorten the old outside leg before the turn ends to release the edges."
+      ],
+      [
+        "让双脚通过身体下方，双板一起放平，保持踝膝弹性。",
+        "Let your feet pass underneath and flatten both skis together. Keep your ankles and knees supple."
+      ],
+      [
+        "转入新弯后逐渐伸展新外腿，手腕轻摆，手留在前方。",
+        "Gradually lengthen the new outside leg. Swing the pole from your wrist and keep the hand forward."
+      ]
+    ],
+    "pass": [
+      "没有明显向上蹬跳或停顿，新外脚能平顺接住身体。",
+      "The new outside foot takes support smoothly, with no upward jump or pause."
+    ],
+    "error": [
+      "示范采用较低的过渡姿态。先模仿收腿时机，无需追求同样的下蹲幅度。",
+      "The demo uses a low transition. Focus first on when the legs retract. There is no need to match the depth."
+    ],
+    "video": "K_o9YXBs7ds",
+    "caption": [
+      "Tom Gellie · 屈腿过渡慢动作",
+      "Tom Gellie · Slow-motion retraction"
+    ],
+    "hint": [
+      "看旧外腿何时变短、双脚何时穿过身体下方。",
+      "Watch when the old outside leg shortens and the feet pass underneath."
+    ],
+    "extra": "",
+    "extraLabel": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "轴转侧滑",
+      "Pivot slips"
+    ],
+    "term": "Pivot Slips",
+    "volume": [
+      "容易控速的整备坡 · 每组 6–10 次",
+      "Groomed slope with easy speed control · 6–10 per set"
+    ],
+    "steps": [
+      [
+        "从可控的横板侧滑开始，让胸口大致朝坡下。",
+        "Begin in a controlled sideslip with your skis across the slope and your chest facing roughly downhill."
+      ],
+      [
+        "放松刃角，双腿从髋部一起转动，板尖与板尾绕靴下转。",
+        "Reduce edge angle and turn both legs in the hip sockets. Let tips and tails pivot around the feet."
+      ],
+      [
+        "转至另一侧侧滑，再反向重复。最后做一组节奏相同的短弯。",
+        "Sideslip facing the other way, then reverse. Finish with a series of short turns at the same rhythm."
+      ]
+    ],
+    "pass": [
+      "双脚沿窄走廊下滑，肩部没有大幅带转，雪板保持平行。",
+      "Your feet descend in a narrow corridor, the shoulders stay quiet and the skis remain parallel."
+    ],
+    "error": [
+      "出现大幅横移时，先减小转动幅度并检查前后平衡。",
+      "If you travel too far across the slope, reduce the pivot range and check fore-aft balance."
+    ],
+    "video": "iUuCWQ_2WOo",
+    "caption": [
+      "Jonathan Ballou · PSIA-RM Pivot Slips",
+      "Jonathan Ballou · PSIA-RM Pivot Slips"
+    ],
+    "hint": [
+      "对照胸口方向、靴下支点和板尾轨迹。",
+      "Compare chest orientation, pivot point under the boots and the paths of the tails."
+    ],
+    "extra": "",
+    "extraLabel": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "等宽走廊弯",
+      "Fixed-width turns"
+    ],
+    "term": "Corridor Turns",
+    "volume": [
+      "同一坡段 · 每组 8–10 弯",
+      "Same pitch · 8–10 turns per set"
+    ],
+    "steps": [
+      [
+        "在平整蓝道选两条想象边界，先做一组中弯。",
+        "Pick two imaginary boundaries on a groomed blue run. Start with medium turns."
+      ],
+      [
+        "左右弯用相同拍数，靠圆弧控制速度，保持相近的出弯方向。",
+        "Count the same beat on both sides. Use rounded arcs to manage speed and finish in similar directions."
+      ],
+      [
+        "固定机位录下完整一组，按每次身体过中计时，比较两侧平均值。",
+        "Film a full set from a fixed position. Time each crossover and compare the average duration on each side."
+      ]
+    ],
+    "pass": [
+      "左右平均时长差先降至 10% 以内，再争取 5%。这是个人目标，不是考级分数。",
+      "Aim first for a difference under 10%, then 5%. These are personal training goals, not exam marks."
+    ],
+    "error": [
+      "先看路线和节奏。CSIA L4 片段只作进阶参考，不必照搬速度与坡度。",
+      "Prioritize line and rhythm. The CSIA Level 4 clip is an advanced reference. Choose your own speed and pitch."
+    ],
+    "video": "igHRC4x4Uwk",
+    "caption": [
+      "Beat The Clock · 走廊短弯",
+      "Beat The Clock · Short turns in a corridor"
+    ],
+    "hint": [
+      "看连续弯如何控制在同一宽度内。",
+      "Watch how the skier links turns within the same width."
+    ],
+    "extra": "https://www.youtube.com/watch?v=zamstvbccgc",
+    "extraLabel": [
+      "CSIA AMSC · L4 Expert Corridor 进阶示范",
+      "CSIA AMSC · Level 4 Expert Corridor"
+    ]
+  }
+]
