@@ -1,0 +1,24 @@
+name: SkiCoach CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ski-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  quality:
+    uses: haidaitoubaba/github-ci-templates/.github/workflows/python-quality.yml@3bf9da13f44a5894aa139d1d91136dcb2eccd6f8
+    with:
+      python-version: '3.12'
+  source-package-test:
+    needs: quality
+    uses: haidaitoubaba/github-ci-templates/.github/workflows/portable-package.yml@3bf9da13f44a5894aa139d1d91136dcb2eccd6f8
+    with:
+      python-version: '3.12'
+      expected-sha: ${{ github.sha }}
+      label: v0.0.0-rc1
+      upload-artifact: false
