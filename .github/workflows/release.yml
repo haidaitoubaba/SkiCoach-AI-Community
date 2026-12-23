@@ -1,0 +1,176 @@
+name: Community release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Explicitly requested version (vX.Y.Z)
+        type: string
+        required: true
+      commit:
+        description: Checked main SHA
+        type: string
+        required: true
+      ci_run:
+        description: Successful main CI run ID
+        type: string
+        required: true
+      attempt:
+        description: Successful CI attempt
+        type: string
+        required: true
+      candidate:
+        description: Candidate number
+        type: string
+        default: '1'
+        required: true
+permissions: {}
+concurrency:
+  group: community-release
+  cancel-in-progress: false
+env:
+  VERSION: ${{ inputs.version }}
+  CANDIDATE: ${{ inputs.candidate }}
+  RC: ${{ inputs.version }}-rc${{ inputs.candidate }}
+  COMMIT: ${{ inputs.commit }}
+  CI_RUN: ${{ inputs.ci_run }}
+  ATTEMPT: ${{ inputs.attempt }}
+  API: repos/haidaitoubaba/SkiCoach-AI-Community
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      candidate: ${{ steps.pack.outputs.candidate }}
+      final: ${{ steps.pack.outputs.final }}
+    steps:
+      - name: Bind owner dispatch to the tested main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          READY: ${{ vars.COMMUNITY_RELEASE_ENABLED }}
+          TRIGGER: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          test "$READY" = true
+          test "$GITHUB_REPOSITORY" = haidaitoubaba/SkiCoach-AI-Community
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_ACTOR" = haidaitoubaba
+          test "$TRIGGER" = "$GITHUB_ACTOR"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$COMMIT" = "$GITHUB_SHA"
+          [[ "$VERSION" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$CANDIDATE" =~ ^[1-9][0-9]*$ ]]
+          [[ "$CI_RUN" =~ ^[1-9][0-9]*$ && "$ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          gh api "$API/branches/main" | jq -e '.protected and .commit.sha == env.COMMIT'
+          gh api "$API/commits/$COMMIT/pulls" | jq -e 'any(.[]; .base.ref=="main" and .merged_at != null and .merge_commit_sha==env.COMMIT)'
+          gh api "$API/actions/runs/$CI_RUN" | jq -e '
+            .path==".github/workflows/ci.yml" and .event=="push" and .head_branch=="main" and
+            .head_sha==env.COMMIT and .conclusion=="success" and (.run_attempt|tostring)==env.ATTEMPT'
+          gh api "$API/actions/runs/$CI_RUN/attempts/$ATTEMPT/jobs?per_page=100" | jq -e '
+            .total_count==(.jobs|length) and all(.jobs[]; .conclusion=="success") and
+            (["quality / Python quality","quality / Required quality gate","source-package-test / package"] -
+            [.jobs[].name] | length)==0'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify both archives and test the extracted candidate
+        id: pack
+        run: |
+          set -euo pipefail
+          for key in candidate final; do
+            label="$RC"
+            if [[ "$key" == final ]]; then label="$VERSION"; fi
+            python scripts/ci_package.py --label "$label" --commit "$COMMIT" --output-dir "$RUNNER_TEMP/$key"
+            python scripts/ci_verify.py --label "$label" --commit "$COMMIT" --directory "$RUNNER_TEMP/$key"
+            echo "$key=$(sha256sum "$RUNNER_TEMP/$key/"*.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          done
+          unzip -q "$RUNNER_TEMP/candidate/"*.zip -d "$RUNNER_TEMP/test"
+          cd "$RUNNER_TEMP/test/SkiCoach-AI-Community-$RC-source"
+          python scripts/ci_quality.py
+          test -s demo.html
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: community-release
+    permissions:
+      actions: read
+      contents: write
+    env:
+      EXPECT_RC: ${{ needs.verify.outputs.candidate }}
+      EXPECT_FINAL: ${{ needs.verify.outputs.final }}
+    steps:
+      - name: Check deployment configuration
+        env:
+          ENABLED: ${{ vars.COMMUNITY_RELEASE_ENABLED }}
+        run: test "$ENABLED" = true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reproduce packages without running project scripts
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for tag in "$RC" "$VERSION"; do
+            name="SkiCoach-AI-Community-$tag-source"
+            git -C "$GITHUB_WORKSPACE" archive --format=zip --prefix="$name/" "$COMMIT" > "$name.zip"
+          done
+          echo "$EXPECT_RC  SkiCoach-AI-Community-$RC-source.zip" | sha256sum -c -
+          archive="SkiCoach-AI-Community-$VERSION-source.zip"
+          echo "$EXPECT_FINAL  $archive" | sha256sum -c -
+          mkdir assets
+          mv "$archive" assets/
+          cd assets
+          jq -n '{commit:env.COMMIT,version:env.VERSION,rc:env.RC,rc_sha256:env.EXPECT_RC,
+            sha256:env.EXPECT_FINAL,ci:env.CI_RUN,attempt:env.ATTEMPT,run:env.GITHUB_RUN_ID,
+            release_attempt:env.GITHUB_RUN_ATTEMPT}' > manifest.json
+          sha256sum "$archive" manifest.json > SHA256SUMS
+      - name: Publish only a fresh verified draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/assets"
+          fresh() {
+            gh api "$API/branches/main" | jq -e '.protected and .commit.sha==env.COMMIT'
+            gh api "$API/actions/runs/$CI_RUN" | jq -e '.head_sha==env.COMMIT and .conclusion=="success" and (.run_attempt|tostring)==env.ATTEMPT'
+          }
+          fresh
+          gh api "$API/git/matching-refs/tags/$VERSION" | jq -e 'all(.[]; .ref!="refs/tags/"+env.VERSION and .ref!="refs/tags/"+env.RC)'
+          gh api --paginate "$API/releases?per_page=100" --slurp | jq -e 'all(.[][]; .tag_name!=env.VERSION and .tag_name!=env.RC)'
+          for tag in "$RC" "$VERSION"; do
+            gh api "$API/git/refs" -f ref="refs/tags/$tag" -f sha="$COMMIT" | jq -e '.object.sha==env.COMMIT'
+          done
+          notes="Bilingual local ski review, turn cycles and synthetic demo. Source only. See README for manual review and optional external pose data.
+          双语滑雪复盘、转弯周期和合成示例。仅含源码，需人工复核。轨迹对照需另备第二套关键点。"
+          id=$(gh api "$API/releases" -f tag_name="$VERSION" -f target_commitish="$COMMIT" -f name="SkiCoach AI Community $VERSION" -f body="$notes" -F draft=true --jq .id)
+          [[ "$id" =~ ^[0-9]+$ ]]
+          for file in *.zip manifest.json SHA256SUMS; do
+            gh api -X POST "https://uploads.github.com/$API/releases/$id/assets?name=$file" -H 'Content-Type: application/octet-stream' --input "$file" --silent
+          done
+          verify_assets() {
+            gh api "$API/releases/$id/assets" > ../inventory.json
+            jq -e 'length==3 and all(.[]; .state=="uploaded")' ../inventory.json
+            for file in *.zip manifest.json SHA256SUMS; do
+              asset=$(jq -er --arg f "$file" '.[] | select(.name==$f) | .id' ../inventory.json)
+              gh api "$API/releases/assets/$asset" -H 'Accept: application/octet-stream' | cmp - "$file"
+            done
+          }
+          verify_assets
+          fresh
+          for tag in "$RC" "$VERSION"; do
+            gh api "$API/git/ref/tags/$tag" | jq -e '.object.sha==env.COMMIT'
+          done
+          gh api "$API/releases/$id" | jq -e '.draft and .tag_name==env.VERSION'
+          gh api -X PATCH "$API/releases/$id" -F draft=false | jq -e '.immutable and (.draft|not) and .tag_name==env.VERSION'
+          verify_assets
+          for file in *.zip manifest.json SHA256SUMS; do
+            curl --fail --silent --show-error --location --retry 3 "https://github.com/$GH_REPO/releases/download/$VERSION/$file" | cmp - "$file"
+          done

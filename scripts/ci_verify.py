@@ -15,7 +15,7 @@ def verify():
         path = raw.decode()
         if meta.split()[0] not in (b'100644',b'100755') or not re.fullmatch(
                 r'LICENSE|examples/demo.py|\.gitignore|[\w.-]+\.md|init_workspace\.py|'
-                r'\.github/workflows/ci\.yml|(?:scripts|tests)/\w+\.py|'
+                r'\.github/workflows/(?:ci|release)\.yml|(?:scripts|tests)/\w+\.py|'
                 r'docs/[\w-]+\.md|skills/ski-coach/(?:SKILL\.md|agents/openai\.yaml|references/review\.md)|'
                 r'06_Analysis_Engine/(?:\w+\.(?:py|tpl)|(?:drills|goals|words)\.json|requirements\.txt|model\.sha256)', path):
             raise ValueError('Review unexpected file: '+path)
