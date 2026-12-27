@@ -36,7 +36,7 @@ def measure(d, visibility):
     turns=[]
     for k,i in enumerate(ordered):
         a,b=edges[k:k+2]
-        ids=np.flatnonzero(valid[a:b])+a
+        ids: np.ndarray = np.flatnonzero(valid[a:b])+a
         if not ids.size:continue
         peak=int(ids[np.argmin(abs(ids-i))])
         full=bool(k and k<len(ordered)-1 and len(ids)>.7*(b-a) and
@@ -58,7 +58,7 @@ def report(w,out,progress=print):
         x,y,h=row[:3]
         pts=row[3:29].reshape(13,2)
         # Visibility is tracked per pair because track.smooth uses screen ordering.
-        quality=np.repeat(vis[i,1:].reshape(6,2).min(1),2)
+        quality: np.ndarray = np.repeat(vis[i,1:].reshape(6,2).min(1),2)
         show=np.r_[vis[i,0],quality]>.35
         angles=[round(row[31]),*[round(row[j]) if show[7:13].all() and (j<35 or show[1:3].all()) else None for j in range(33,37)]]
         frames.append([round(x),round(y),round(h),angles if ok[i] else None,

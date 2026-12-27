@@ -32,6 +32,7 @@ def candidates(data, custom='', visible=None):
     weights=gaussian_filter1d(valid.astype(float),3)
     lean=gaussian_filter1d(data[:,31]*valid,3)/np.maximum(weights,1e-6)
     boundaries: list[int]=[]
+    i: int
     for i in (np.flatnonzero(np.diff(np.signbit(lean)))+1).tolist():
         if weights[i]<.5:
             continue

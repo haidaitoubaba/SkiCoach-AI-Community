@@ -47,7 +47,7 @@ class AutomaticReview(unittest.TestCase):
 
     def test_axis_requires_line(self):
         boots=np.array([[130,200],[170,200]])
-        patch=np.full((320,320),220,np.uint8)
+        patch: np.ndarray = np.full((320,320),220,np.uint8)
         self.assertIsNone(views.ski_line(patch,boots))
         patch[210:214,60:235]=0
         self.assertAlmostEqual(views.ski_line(patch,boots),0,places=2)

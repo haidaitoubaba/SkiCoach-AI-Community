@@ -41,7 +41,7 @@ class QuickAnalysis(unittest.TestCase):
             auto_track.path(rows,(10,900,900))
 
     def test_snow_and_blank_frame(self):
-        scene=np.full((480,320,3),218,np.uint8)
+        scene: np.ndarray = np.full((480,320,3),218,np.uint8)
         self.assertEqual(auto_track.candidates(scene),[])
         scene[210:270,149:171]=15
         x,y,h,_=auto_track.candidates(scene)[0]

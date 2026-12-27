@@ -32,8 +32,8 @@ def check_runtime():
     import imageio_ffmpeg
     import mediapipe
     from scipy import ndimage, signal
-    if not (cv2.VideoCapture and mediapipe.tasks.vision.PoseLandmarker
-            and signal.find_peaks and ndimage.gaussian_filter1d):
+    if not all(map(callable, (cv2.VideoCapture, mediapipe.tasks.vision.PoseLandmarker,
+                              signal.find_peaks, ndimage.gaussian_filter1d))):
         raise RuntimeError('依赖不完整 / Incomplete dependencies')
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-version'],
                    check=True, timeout=15, stdout=subprocess.DEVNULL)

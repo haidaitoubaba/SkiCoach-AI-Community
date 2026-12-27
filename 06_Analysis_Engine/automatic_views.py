@@ -46,7 +46,7 @@ def classify(t, data, vis, photos):
     widths=median_filter(np.linalg.norm(p[:,2]-p[:,1],axis=1),7)
     hips=median_filter(np.linalg.norm(p[:,8]-p[:,7],axis=1),7)
     usable=lower&upper
-    front=np.zeros(len(p),bool)
+    front: np.ndarray = np.zeros(len(p),bool)
     profile=front.copy()
     if usable.sum()>=12:
         wide=np.percentile(widths[usable],90)

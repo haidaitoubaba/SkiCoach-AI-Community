@@ -90,7 +90,7 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:720;letter-spacing:-.6px}h2{fo
 <main id="cycles"><div class="row intro"><div><h1 id="title"></h1><p class="sub" id="session"></p></div><nav class="tabs"><button id="phase"></button><button id="whole"></button></nav></div>
 <details class="card wide" id="autoPanel" hidden><summary id="autoHead"></summary><p id="autoTag"></p><p class="sub" id="autoHelp"></p><div id="autoIntervals"></div></details>
 <div id="edgeSummary" hidden></div><div id="supportSummary" hidden></div><div id="skiSummary" hidden></div><div id="steerSummary" hidden></div><div id="balanceSummary" hidden></div><div class="sub" id="demoInfo"></div><div class="grid">
-<section class="card player" id="player">
+<section class="card player" id="player"><div id="modelControls"></div>
 <div id="measureBox" hidden><div class="row"><select id="pickMeasure"></select><label><input type="checkbox" id="drawMeasure" checked><span id="drawText"></span></label></div><div style="margin-top:6px"><select id="zoom"></select></div><button id="returnEdge" hidden></button><button id="returnSupport" hidden></button><p id="location"></p><p id="key"></p><button hidden id="sideJump"></button></div>
 <p id="autoWarning" hidden></p><div class="pair" id="pair"></div>
 <div class="controls">
