@@ -34,7 +34,7 @@ def sheet(path,imgs,cols):
  a=imgs[:]
  while len(a)%cols:a.append(np.zeros_like(a[0]))
  cv.imwrite(str(path),np.vstack([np.hstack(a[i:i+cols]) for i in range(0,len(a),cols)]))
-def estimate(w):
+def estimate(w, progress=None, retry=False):
  os.environ.setdefault('MPLCONFIGDIR',str(w/'mpl'))
  import mediapipe as mp
  V=mp.tasks.vision
@@ -51,14 +51,27 @@ def estimate(w):
    z=168/h
    r=cv.warpAffine(b,np.float32([[z,0,160-x*z],[0,z,148-y*z]]),(320,320))
    cv.imwrite(str(photos/f'{i}.jpg'),r)
-   l=detector.detect(mp.Image(image_format=mp.ImageFormat.SRGB,data=cv.cvtColor(r,cv.COLOR_BGR2RGB))).pose_landmarks
-   raw.append([[l[0][j].x*320,l[0][j].y*320,l[0][j].visibility] for j in [0,11,12,13,14,15,16,23,24,25,26,27,28]] if l else np.zeros((13,3)))
+   def infer(pic):
+    l=detector.detect(mp.Image(image_format=mp.ImageFormat.SRGB,data=cv.cvtColor(pic,cv.COLOR_BGR2RGB))).pose_landmarks
+    return np.array([[l[0][j].x*320,l[0][j].y*320,l[0][j].visibility] for j in [0,11,12,13,14,15,16,23,24,25,26,27,28]]) if l else np.zeros((13,3))
+   pts=infer(r)
+   if retry and not usable(pts[None])[0]:
+    for scale in (1.24,.83):
+     alt=infer(cv.warpAffine(b,np.float32([[z*scale,0,160-x*z*scale],[0,z*scale,148-y*z*scale]]),(320,320)))
+     alt[:,:2]=(alt[:,:2]-[160,148])/scale+[160,148]
+     if usable(alt[None])[0]:
+      pts=alt
+      break
+   raw.append(pts)
+   if progress and i%15==0:progress(i/n)
    if i%200==0:print(i,n,flush=True)
  np.savez(w/'raw.npz',track=xy,points=raw)
  smooth(w)
+def usable(p):
+ return (p[:,0,2]>.4)&(abs(p[:,0,1]-85)<60)&(abs(p[:,11:13,1].mean(1)-215)<50)&(abs(p[:,7:9,0].mean(1)-160)<65)
 def smooth(w):
  f=np.load(w/'raw.npz');p=f['points'];xy=f['track']
- good=(p[:,0,2]>.4)&(abs(p[:,0,1]-85)<60)&(abs(p[:,11:13,1].mean(1)-215)<50)&(abs(p[:,7:9,0].mean(1)-160)<65)
+ good=usable(p)
  for a,b in json.loads((w/'track.json').read_text()).get('exclude',[]):good[a:b]=False
  if not good.any():raise ValueError('No usable poses. Recheck subject and crop.')
  q=p[:,:,:2].copy()
@@ -89,4 +102,6 @@ def smooth(w):
 if __name__=='__main__':
  cmd=sys.argv[1];w=Path(sys.argv[2]).resolve()
  if cmd=='scan':scan(Path(sys.argv[3]).resolve(),w)
- else:{'estimate':estimate,'smooth':smooth}[cmd](w)
+ elif cmd=='estimate':estimate(w)
+ elif cmd=='smooth':smooth(w)
+ else:raise ValueError('Unknown tracking operation')

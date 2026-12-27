@@ -43,3 +43,37 @@ changing protections. No GitHub App or long-lived publishing key is required.
    or bypass checks. A failure after publication requires inspection of the
    live release before any further action. A different version always needs
    a new request.
+
+## Release page checks
+
+Before requesting a release, update the concrete version and the two complete
+guides in [the release body](release-notes.md), plus the first entry in
+CHANGELOG.md. Run the following in the repository root on the owner Mac.
+For the preview, use the SHA-256 printed by the source package verifier and
+the path to that local ZIP. Preview needs Pandoc, Chrome, Node 20+ and
+playwright-core. It renders GFM with GitHub-style anchors and intercepts
+downloads locally. It cannot verify GitHub.
+
+```sh
+python3 scripts/release_notes.py "$VERSION"
+node scripts/check_notes.cjs "$VERSION" "$ZIP_SHA256" --preview "$ZIP_PATH"
+```
+
+The read-only release job rejects stale or incomplete notes and binds the
+body hash to the same checkout as the two archives. The isolated publisher
+uses the checked body from Git and confirms the draft matches. After publication
+a separate read-only job clicks both pairs of language links at 1280 and 390
+pixels, checks the versioned setup guide and compares the direct ZIP download
+with the digest from the independent verification job.
+
+For every release and notes-only update, also run the owner check below
+with the verified final archive digest from the build, never a checksum
+learned from the page being tested. This runs the independent shared
+workstation verifier with a temporary specification. Confirm both checks
+before reporting success. A failure here can occur after publication.
+Inspect the existing release and correct the notes if authorized. Never
+redispatch to repair a published release.
+
+```sh
+node scripts/check_notes.cjs "$VERSION" "$ZIP_SHA256" --live
+```

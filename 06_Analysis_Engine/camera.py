@@ -63,7 +63,7 @@ def signature(video,data):
         return [hashlib.file_digest(f,'sha256').hexdigest(),hashlib.sha256(data.tobytes()).hexdigest()]
 
 
-def estimate(video,data,folder):
+def estimate(video,data,folder,keep_scene=True):
     if (folder/'motion.json').exists():
         raise FileExistsError(folder/'motion.json')
     folder.mkdir(parents=True,exist_ok=True)
@@ -86,11 +86,12 @@ def estimate(video,data,folder):
                 if not ok:
                     raise ValueError(i)
                 pic=cv.resize(raw,size,interpolation=cv.INTER_AREA)
-                small=cv.resize(pic,(360,round(size[1]*2/3)),interpolation=cv.INTER_AREA)
-                ok,buf=cv.imencode('.webp',small,[cv.IMWRITE_WEBP_QUALITY,64])
-                if not ok:
-                    raise ValueError('Cannot encode frame')
-                stream.write(base64.b64encode(buf).decode()+'\n')
+                if keep_scene:
+                    small=cv.resize(pic,(360,round(size[1]*2/3)),interpolation=cv.INTER_AREA)
+                    ok,buf=cv.imencode('.webp',small,[cv.IMWRITE_WEBP_QUALITY,64])
+                    if not ok:
+                        raise ValueError('Cannot encode frame')
+                    stream.write(base64.b64encode(buf).decode()+'\n')
                 gray=clahe.apply(cv.cvtColor(pic,cv.COLOR_BGR2GRAY))
                 mask=np.full(gray.shape,255,np.uint8)
                 cv.circle(mask,(round(x),round(y)),round(h*.94+7),0,-1)

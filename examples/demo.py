@@ -85,6 +85,8 @@ def make(root, output):
     if not all(t['stats'] for t in run['route']['turns']) or run['turns'][1]['state'][45]!='review':
         raise RuntimeError('Expected two reversals and the deliberate ankle discrepancy')
     cycles.render([run],output)
+    if output.read_text().count('id="modelControls"') != 1:
+        raise RuntimeError('The pose comparison needs one model controls container')
 
 
 if __name__=='__main__':
