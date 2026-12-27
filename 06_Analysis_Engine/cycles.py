@@ -82,6 +82,7 @@ def load_run(root, tag, include_partial=False):
     folder = root/'04_Progress_History'/tag
     r = json.loads((folder/'review.json').read_text())
     data = np.load(folder/'data.npy', allow_pickle=False)
+    video_path = root/'02_Video_Analysis'/tag/'Ski-Review.mp4'
     items = turns(r)
     if not items or r['id'] != tag or data.shape != (r['n'],38) or r['fps'] != 30:
         raise ValueError('Expected a reviewed 30 fps archive with complete five-phase turns')
@@ -94,8 +95,13 @@ def load_run(root, tag, include_partial=False):
             if j+1 not in included:
                 end = r['turns'][j+1]['starts'][0] if j+1 < len(r['turns']) else r['n']
                 extra.append(dict(number=j+1, edges=t['starts']+[end], side=t['side']))
+    return extract(video_path,r,data,items,extra)
+
+
+def extract(video_path,r,data,items,extra):
+    tag=r['id']
     axes = ski_axes(r['axes'])
-    video = cv2.VideoCapture(str(root/'02_Video_Analysis'/tag/'Ski-Review.mp4'))
+    video = cv2.VideoCapture(str(video_path))
     try:
         props = [video.get(k) for k in (3,4,5,7)]
         if not video.isOpened() or not np.allclose(props,[r['width'],r['height'],30,r['n']]):

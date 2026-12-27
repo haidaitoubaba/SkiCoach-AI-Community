@@ -4,6 +4,18 @@ import re
 import zipfile
 from ci_package import git, inputs
 
+def check_text(path: str, data: bytes) -> None:
+    """Catch accidentally embedded output or credentials even in permitted files."""
+    data.decode('utf-8')
+    if b'\x00' in data or re.search(
+            rb'/Users' rb'/[^/\s]+/|https://[\w.-]+\.workers\.dev/[A-Za-z0-9_-]{16,}'
+            rb'|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----'
+            rb'|\b(?:gh[pousr]_|github_pat_|sk-proj-)[A-Za-z0-9_-]{20,}'
+            rb'|https?://[^/@\s]+:[^/\s]+@'
+            rb'|[A-Za-z0-9+/]{1024,}', data):
+        raise ValueError('Review private or embedded content: '+path)
+
+
 def verify():
     folder,name,commit = inputs('--directory')
     archive = folder/(name+'.zip')
@@ -14,14 +26,15 @@ def verify():
         meta,raw = record.split(b'\t',1)
         path = raw.decode()
         if meta.split()[0] not in (b'100644',b'100755') or not re.fullmatch(
-                r'LICENSE|examples/demo.py|\.gitignore|[\w.-]+\.md|init_workspace\.py|'
+                r'scripts/check_notes\.cjs|LICENSE|examples/demo.py|\.gitignore|[\w.-]+\.md|init_workspace\.py|SkiCoach\.command|'
                 r'\.github/workflows/(?:ci|release)\.yml|(?:scripts|tests)/\w+\.py|'
                 r'docs/[\w-]+\.md|skills/ski-coach/(?:SKILL\.md|agents/openai\.yaml|references/review\.md)|'
                 r'06_Analysis_Engine/(?:\w+\.(?:py|tpl)|(?:drills|goals|words)\.json|requirements\.txt|model\.sha256)', path):
             raise ValueError('Review unexpected file: '+path)
+        if path == 'SkiCoach.command' and meta.split()[0] != b'100755':
+            raise ValueError('Mac launcher is not executable')
         data = git('show',commit+':'+path)
-        if re.search(rb'/Users' rb'/[^/\s]+/|https://[\w.-]+\.workers\.dev/[a-f0-9]{40}|-----BEGIN [A-Z ]*PRIVATE KEY-----',data):
-            raise ValueError('Review private content: '+path)
+        check_text(path, data)
         expected[name+'/'+path] = data
     with zipfile.ZipFile(archive) as z:
         if z.comment != commit.encode() or len(set(z.namelist())) != len(z.namelist()):
@@ -33,6 +46,8 @@ def verify():
                 continue
             if (entry.external_attr >> 28) == 10 or path not in expected:
                 raise ValueError('Unexpected archive member: '+path)
+            if path == name+'/SkiCoach.command' and not ((entry.external_attr >> 16) & 0o100):
+                raise ValueError('Missing launcher execute permission in source ZIP')
             content = expected.pop(path)
             if len(content) != entry.file_size or z.read(entry) != content:
                 raise ValueError('Source mismatch: '+path)

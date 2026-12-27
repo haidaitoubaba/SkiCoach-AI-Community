@@ -1,10 +1,21 @@
 # SkiCoach AI Community
 
-[简体中文](README.zh-CN.md) · [Review workflow](docs/workflow.md) · [Changes](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [Mac setup](docs/setup.md) · [Automatic reports](docs/quick.md) · [Changes](CHANGELOG.md)
 
-Review an alpine ski run one turn at a time. The bilingual HTML player connects each coach observation to the frames behind it. Toggle skeletons, a suggested movement overlay, ski axes and projected angles. Compare runs in a local training journal and revisit a six-day practice plan.
+## Analyze your own video on Mac
 
-**What needs a reviewer?** Select the skier, mark tracking anchors, check unreliable frames, identify turns and pole windows, and write feedback in Chinese and English. MediaPipe estimates body landmarks. The program computes projected angles, renders the report and archives the run. The overlay is illustrative. The ratings are informal coaching judgments. A single camera cannot establish edge angle, foot pressure or a CSIA qualification.
+SkiCoach 2.1 follows a skier in your clip and saves a bilingual interactive HTML report. Use an Apple silicon Mac and **uv**. The first launch needs internet access to install Python, dependencies and the pose model. Analysis runs locally without Codex, an API key or a cloud account.
+
+1. Extract the versioned source ZIP into its own writable folder. Keep earlier training folders separate.
+2. Double-click `SkiCoach.command` and keep Terminal open. See [setup and recovery](docs/setup.md) if it does not start.
+3. Choose a short MP4, MOV or M4V clip (up to 1 GB each). Add a demo clip if you want to compare turns. Select **Analyze and create report**.
+4. Open the result or reopen its HTML file in `02_Video_Analysis/Auto`. The report embeds images from your footage. Check them before sharing.
+
+**One clip** gives you an automatic replay with tracking, turn estimates and projected angles. **Two clips** let you compare turns by phase and adjust the reference overlay. Check the skier and turn matches. If needed, copy the turn list into **Edit turns in seconds**, adjust the boundaries and analyze again. When the view allows it, compare both shins, leg extension and the path through the turn. Occlusion and differences in viewpoint can hide turns or make angles unreliable. A single camera cannot measure actual edge angle, exact edge change or foot pressure.
+
+## Optional reviewed journal
+
+For coaching notes, training plans, illustrated movement cues and journal comparisons, follow the [review workflow](docs/workflow.md). This separate workflow requires tracking checks, turn and pole annotations and bilingual feedback. Ratings are informal coaching judgments. They do not confer a CSIA qualification.
 
 ## Try the synthetic example
 
@@ -16,7 +27,7 @@ uv pip install --python 06_Analysis_Engine/.venv/bin/python -r 06_Analysis_Engin
 06_Analysis_Engine/.venv/bin/python examples/demo.py demo.html
 ```
 
-## Start on macOS
+## Developer checks and manual workflows on macOS
 
 Use Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js for JavaScript checks. Run from the checkout root. The tested platform is Apple Silicon with the STHeiti Medium font. Set SKI_FONT to a compatible CJK font file if necessary.
 
@@ -30,7 +41,7 @@ P="$E/.venv/bin/python"
 
 Initialization downloads Google's Pose Landmarker Heavy v1 and checks its SHA-256. For offline initialization use `"$P" init_workspace.py --model /path/to/pose.task`. Tests use a generated clip and synthetic landmarks in a temporary directory. No footage or Cloudflare login is required.
 
-## Review your first run
+## Archive a reviewed run
 
 Put a short clip in `01_Original_Videos/`. An empty pending list is normal before adding a video. Follow the [command walkthrough](docs/workflow.md) or ask a Codex agent to follow [the included skill](skills/ski-coach/SKILL.md) in this checkout. Keep Python assertions enabled.
 
@@ -55,6 +66,6 @@ Open the new Turn-Cycles-YYYY-MM-DD.html locally. It embeds silent, cropped fram
 Each curve samples 101 positions including the last frame. Phase alignment stretches each stage to an equal fifth of the timeline, while whole-turn mode preserves elapsed proportions. Times and direction labels refer to the original footage even when B is mirrored. A reference shadow is another recorded posture, not a prescribed correction. Differences are screen-space offsets after hip alignment. Wrists and ankles use tracked height as the scale. The inside designation is an estimate from screen lean. No automatic proficiency score is inferred.
 
 
-## Optional comparison and trajectories
+## Optional cross-check using an independent pose stream
 
-The standard review and turn cycles use MediaPipe. To inspect agreement and trajectories, [supply an independent pose stream](docs/pose.md) and [build the trajectory report](docs/trajectory.md). No second inference engine or weights are bundled. The optional sharing command uses the standard report ZIP. Keep trajectory reports local. See [privacy guidance](SECURITY.md).
+The standard review and turn cycles use MediaPipe. For a separate trajectory report that compares two sets of landmarks, [supply an independent pose stream](docs/pose.md) and [build the trajectory report](docs/trajectory.md). No second inference engine or weights are bundled. The optional sharing command uses the standard report ZIP. Keep trajectory reports local. See [privacy guidance](SECURITY.md).

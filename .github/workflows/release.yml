@@ -46,6 +46,7 @@ jobs:
     outputs:
       candidate: ${{ steps.pack.outputs.candidate }}
       final: ${{ steps.pack.outputs.final }}
+      notes: ${{ steps.pack.outputs.notes }}
     steps:
       - name: Bind owner dispatch to the tested main commit
         env:
@@ -83,6 +84,8 @@ jobs:
         id: pack
         run: |
           set -euo pipefail
+          python scripts/release_notes.py "$VERSION"
+          echo "notes=$(sha256sum docs/release-notes.md | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           for key in candidate final; do
             label="$RC"
             if [[ "$key" == final ]]; then label="$VERSION"; fi
@@ -105,6 +108,7 @@ jobs:
     env:
       EXPECT_RC: ${{ needs.verify.outputs.candidate }}
       EXPECT_FINAL: ${{ needs.verify.outputs.final }}
+      EXPECT_NOTES: ${{ needs.verify.outputs.notes }}
     steps:
       - name: Check deployment configuration
         env:
@@ -117,6 +121,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
+          git -C "$GITHUB_WORKSPACE" show "$COMMIT:docs/release-notes.md" > notes.md
+          echo "$EXPECT_NOTES  notes.md" | sha256sum -c -
           for tag in "$RC" "$VERSION"; do
             name="SkiCoach-AI-Community-$tag-source"
             git -C "$GITHUB_WORKSPACE" archive --format=zip --prefix="$name/" "$COMMIT" > "$name.zip"
@@ -148,8 +154,7 @@ jobs:
           for tag in "$RC" "$VERSION"; do
             gh api "$API/git/refs" -f ref="refs/tags/$tag" -f sha="$COMMIT" | jq -e '.object.sha==env.COMMIT'
           done
-          notes="Bilingual local ski review, turn cycles and synthetic demo. Source only. See README for manual review and optional external pose data.
-          双语滑雪复盘、转弯周期和合成示例。仅含源码，需人工复核。轨迹对照需另备第二套关键点。"
+          notes=$(cat ../notes.md)
           id=$(gh api "$API/releases" -f tag_name="$VERSION" -f target_commitish="$COMMIT" -f name="SkiCoach AI Community $VERSION" -f body="$notes" -F draft=true --jq .id)
           [[ "$id" =~ ^[0-9]+$ ]]
           for file in *.zip manifest.json SHA256SUMS; do
@@ -168,9 +173,27 @@ jobs:
           for tag in "$RC" "$VERSION"; do
             gh api "$API/git/ref/tags/$tag" | jq -e '.object.sha==env.COMMIT'
           done
-          gh api "$API/releases/$id" | jq -e '.draft and .tag_name==env.VERSION'
+          gh api "$API/releases/$id" | jq -e --arg body "$notes" '.draft and .tag_name==env.VERSION and .body==$body'
           gh api -X PATCH "$API/releases/$id" -F draft=false | jq -e '.immutable and (.draft|not) and .tag_name==env.VERSION'
           verify_assets
           for file in *.zip manifest.json SHA256SUMS; do
             curl --fail --silent --show-error --location --retry 3 "https://github.com/$GH_REPO/releases/download/$VERSION/$file" | cmp - "$file"
           done
+
+  check-published-notes:
+    needs: [verify, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check both languages and the published ZIP on desktop and mobile
+        env:
+          EXPECT_FINAL: ${{ needs.verify.outputs.final }}
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-fund --no-audit playwright-core@1.58.2
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check_notes.cjs "$VERSION" "$EXPECT_FINAL" --ci

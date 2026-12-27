@@ -1,10 +1,21 @@
 # SkiCoach AI Community · 双板滑雪复盘
 
-[English](README.md) · [逐步操作](skills/ski-coach/references/review.md) · [版本记录](CHANGELOG.md)
+[English](README.md) · [Mac 安装](docs/setup.md) · [自动报告](docs/quick.md) · [版本记录](CHANGELOG.md)
 
-从一个弯的具体画面出发，查看骨架、练习虚影、板轴与二维关节角度。双语报告把教练建议、技术星级、六个雪日的训练和对应片段放在一起。本地看板可以同步比较两个弯。
+## 在 Mac 上分析自己的录像
 
-**需要人工复核的部分**包括确认滑雪者、标记跟踪位置、排除误识别、划分转弯阶段、判断点杖窗口、标注板轴、填写中英文技术评价。MediaPipe 估计人体关键点，程序计算画面投影角度并生成报告。虚影用于提示动作方向。单机位无法可靠测出真实立刃角和脚底压力，星级仅供复盘，不能用于 CSIA 认证。
+SkiCoach 2.1 可以自动跟踪滑雪者，生成中英文交互式 HTML 报告。请准备搭载 Apple 芯片的 Mac 和 **uv**。首次启动需要联网安装 Python、依赖和姿态模型。分析在本机完成，无需 Codex、API 密钥或云账号。
+
+1. 将带版本号的源码 ZIP 解压到单独的可写目录，保留之前的训练文件夹。
+2. 双击 `SkiCoach.command`，保持终端窗口开启。如遇问题，请看[安装和恢复指南](docs/setup.md)。
+3. 选择一段 MP4、MOV 或 M4V 短片，每个文件不超过 1 GB。需要逐弯对照时，另选一段示范片。点击**一键分析并生成报告**。
+4. 打开结果，或到 `02_Video_Analysis/Auto` 重新打开 HTML。报告包含录像画面，分享前请检查。
+
+**单片分析**可自动跟踪、估计转弯并显示投影角度。**双片对照**可以逐阶段回放和调整示范骨架叠加。请核对跟踪对象和配对的弯次。如有遗漏，复制报告中的弯次列表到「手动补弯或调整边界」，按秒修改后重新分析。机位合适时可对比小腿倾斜、双腿伸展和弯形。遮挡与机位差异可能导致漏弯或读数不可靠。单机位无法测量真实刃角、准确换刃时刻或脚底压力。
+
+## 可选的人工复核和训练档案
+
+如需详细评语、训练计划、练习虚影和训练档案对比，请使用[独立的复核流程](skills/ski-coach/references/review.md)。需要检查跟踪、标注阶段和点杖窗口、填写双语评价。星级仅供复盘，不用于 CSIA 认证。
 
 ## 先试合成示例
 
@@ -16,7 +27,7 @@ uv pip install --python 06_Analysis_Engine/.venv/bin/python -r 06_Analysis_Engin
 06_Analysis_Engine/.venv/bin/python examples/demo.py demo.html
 ```
 
-## 在 Mac 上开始
+## 在 Mac 上运行开发检查及人工复核
 
 准备 Python 3.12、[uv](https://docs.astral.sh/uv/) 和用于脚本检查的 Node.js。在仓库根目录执行以下命令。已在 Apple Silicon 和系统黑体 STHeiti Medium 环境验证。缺少该字体时可将 SKI_FONT 设置为支持中文的字体文件路径。
 
@@ -30,7 +41,7 @@ P="$E/.venv/bin/python"
 
 初始化会下载 Google Pose Landmarker Heavy v1 并核验 SHA-256。已有模型时可改用 `"$P" init_workspace.py --model /path/to/pose.task`。测试使用临时生成的视频和合成关键点，无需个人录像或云账号。
 
-## 第一条录像
+## 归档人工复核记录
 
 将短片放到 `01_Original_Videos/`，再次运行 pending。首次没有视频时命令无输出。可以让 Codex 在当前项目按 [SKILL.md](skills/ski-coach/SKILL.md) 操作，也可以手动按[跟踪与复核说明](skills/ski-coach/references/review.md)执行。不要用 python -O。
 
@@ -57,4 +68,4 @@ P="$E/.venv/bin/python"
 
 ## 外部关键点与轨迹
 
-基础复盘和转弯周期使用 MediaPipe。若要查看交叉验证及轨迹，请按[数据格式](docs/pose.md)提供独立的第二套关键点，再[生成轨迹报告](docs/trajectory.md)。社区版不附第二套推理引擎或权重。分享工具适用于基础报告压缩包。轨迹报告默认仅在本地查看。请阅读[隐私说明](SECURITY.md)。
+基础复盘和转弯周期使用 MediaPipe。若要另做一份两套关键点交叉验证的轨迹报告，请按[数据格式](docs/pose.md)提供独立的第二套关键点，再[生成轨迹报告](docs/trajectory.md)。社区版不附第二套推理引擎或权重。分享工具适用于基础报告压缩包。轨迹报告默认仅在本地查看。请阅读[隐私说明](SECURITY.md)。
