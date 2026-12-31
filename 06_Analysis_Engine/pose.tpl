@@ -317,11 +317,12 @@ function scrubPose(e){const r=$('strip').getBoundingClientRect();jump(Math.floor
 $('strip').onpointerdown=e=>{$('strip').setPointerCapture(e.pointerId);scrubPose(e)}
 $('strip').onpointermove=e=>{if($('strip').hasPointerCapture(e.pointerId))scrubPose(e)}
 document.addEventListener('keydown',e=>{
- if($('pose').hidden||e.target.matches('input,select')||e.altKey||e.metaKey||e.ctrlKey)return
+ if($('pose').hidden||e.target.closest('input,select,dialog,textarea,summary')||e.altKey||e.metaKey||e.ctrlKey)return
  if(e.code==='Space'&&!e.target.matches('button:focus-visible')){e.preventDefault();play()}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(pos+(e.key==='ArrowRight'?1:-1))}
 })
 window.addEventListener('resize',()=>{if(!$('pose').hidden)strip()})
+document.addEventListener('skicoach-help',stop)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 localize();view(true)
 <!--trajectory-panel-->

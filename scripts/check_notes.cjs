@@ -16,6 +16,7 @@ assert(['--live', '--ci', '--preview'].includes(mode))
 const preview = mode === '--preview'
 const repo = 'https://github.com/haidaitoubaba/SkiCoach-AI-Community'
 const page = repo + '/releases/tag/' + version
+const site = 'https://haidaitoubaba.github.io/turnpeek/'
 const asset = repo + '/releases/download/' + version + '/SkiCoach-AI-Community-' + version + '-source.zip'
 const help = repo + '/blob/' + version + '/docs/setup.md'
 const selector = '[data-test-selector="body-content"]'
@@ -44,7 +45,7 @@ async function checkPage(tab, width) {
     return sections
   })
   assert.deepEqual(sections, languages.map(([lang]) => ({
-    heading: 'SkiCoach AI Community ' + version + ' · ' + lang, urls: [asset, help]
+    heading: 'SkiCoach AI Community ' + version + ' · ' + lang, urls: [site, asset, help]
   })))
   for (const [label, id] of languages.slice().reverse()) {
     const links = body.getByRole('link', {name: label, exact: true})
@@ -91,6 +92,10 @@ async function run() {
             return Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,'0')).join('')
           }, asset)
         } else {
+          const app = await ctx.request.get(site)
+          assert(app.ok() && app.url() === site, 'Web app unavailable')
+          const code = await (await ctx.request.get(site + 'app.js')).text()
+          assert(code.includes(version.slice(1)), 'Web app is not at this version')
           const guide = await ctx.request.get(help)
           assert(guide.ok() && guide.url() === help, 'Versioned setup guide unavailable')
           const download = await ctx.request.get(asset, {timeout: 120000, maxRedirects: 8})

@@ -19,3 +19,9 @@ if sys.platform.startswith('linux'):
         ['fc-match','-f','%{file}', 'sans:lang=zh-cn'], text=True).strip()
 run('-m', 'unittest', 'discover', '-s', 'tests', '-v')
 run('examples/demo.py', 'demo.html')
+
+# Only Node built-ins and test fixtures. No browser, npm install or pose model.
+web_tests = sorted(Path('web/tests').glob('*.test.js'))
+if not web_tests:
+    raise RuntimeError('Web unit tests missing')
+subprocess.run(['node', '--test', *web_tests], check=True)

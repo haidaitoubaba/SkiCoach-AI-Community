@@ -45,3 +45,9 @@ class VideoRegression(unittest.TestCase):
                                     '-c:v', 'libx264', str(clip)], check=True)
                     reg.track.scan(clip, work)
                     self.assertEqual(reg.properties(work/'Ski-Review.mp4'), [width, height, 30, 30])
+                    compact=root/f'automatic-{fps}'
+                    reg.track.scan(clip,compact,diagnostics=False)
+                    self.assertEqual(reg.properties(compact/'Ski-Review.mp4'),[width,height,30,30])
+                    self.assertEqual((compact/'source.json').read_bytes(),(work/'source.json').read_bytes())
+                    self.assertTrue(list(work.glob('scan-*.jpg')))
+                    self.assertFalse(list(compact.glob('scan-*.jpg')))

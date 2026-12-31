@@ -44,6 +44,16 @@ changing protections. No GitHub App or long-lived publishing key is required.
    live release before any further action. A different version always needs
    a new request.
 
+## Web app
+
+The web app is served from the `haidaitoubaba/turnpeek` repository, which holds
+only the files of `web/dist`. For a version that changes the web app, publish
+those files first, compare every served file with the build and walk one
+analysis there. The notes link to that address in both languages, and the
+release checks confirm that it serves the released version. The separate
+`turnpeek-preview` site is for trying unreleased builds and is never linked
+from the notes.
+
 ## Release page checks
 
 Before requesting a release, update the concrete version and the two complete

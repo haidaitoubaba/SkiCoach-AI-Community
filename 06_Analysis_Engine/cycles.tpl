@@ -83,28 +83,43 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:720;letter-spacing:-.6px}h2{fo
 #pathView svg{background:#edf6f9;border-radius:12px}#dayDate{max-width:100%}
 #autoIntervals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
 #autoIntervals :is(button,p,textarea){display:block;font-size:13px;width:100%;text-align:left;margin:5px 0;padding:6px}
+#autoIntervals label{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
 #autoIntervals textarea{border:1px solid var(--line);border-radius:8px}
-#autoWarning{font-size:13px;color:#75421c;padding:6px;background:#fff3e0;border-radius:8px}
-</style></head>
-<body><header><div class="wrap"><div class="brand"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path fill="#65dfc7" d="M0 26 14 5l7 11 5-8 14 18H28L14 11 4 26Z"/><path fill="white" d="M8 26 15 16 24 26H8ZM23 18l3-4 8 10Z"/></svg>SkiCoach <span class="badge">Community</span></div><button id="language">English</button></div></header>
-<main id="cycles"><div class="row intro"><div><h1 id="title"></h1><p class="sub" id="session"></p></div><nav class="tabs"><button id="phase"></button><button id="whole"></button></nav></div>
-<details class="card wide" id="autoPanel" hidden><summary id="autoHead"></summary><p id="autoTag"></p><p class="sub" id="autoHelp"></p><div id="autoIntervals"></div></details>
-<div id="edgeSummary" hidden></div><div id="supportSummary" hidden></div><div id="skiSummary" hidden></div><div id="steerSummary" hidden></div><div id="balanceSummary" hidden></div><div class="sub" id="demoInfo"></div><div class="grid">
+#pairedLimits,#autoWarning{font-size:13px;color:#75421c;padding:6px;background:#fff3e0;border-radius:8px}
+</style>
+<!--design-->
+<!--comparison-style-->
+</head>
+<body>
+<header class="sc-top"><div class="sc-shell">
+ <!--brand-->
+ <div class="sc-tools"><!--help-action--><span class="divider"></span><button id="language">English</button></div>
+</div></header>
+<main id="cycles"><div class="row intro"><div><h1 id="title"></h1><p class="sub" id="session"></p></div><nav class="tabs" id="matchMode"><button id="phase"></button><button id="whole"></button></nav></div>
+<div class="grid">
 <section class="card player" id="player"><div id="modelControls"></div>
-<div id="measureBox" hidden><div class="row"><select id="pickMeasure"></select><label><input type="checkbox" id="drawMeasure" checked><span id="drawText"></span></label></div><div style="margin-top:6px"><select id="zoom"></select></div><button id="returnEdge" hidden></button><button id="returnSupport" hidden></button><p id="location"></p><p id="key"></p><button hidden id="sideJump"></button></div>
-<p id="autoWarning" hidden></p><div class="pair" id="pair"></div>
+<div class="pair" id="pair"></div>
 <div class="controls">
 <button id="play"></button>
-<button id="back"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zm14 0L6 10l11 7z"/></svg></button>
-<button id="next"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7z"/></svg></button>
+<button id="back"><svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zm14 0L6 10l11 7z"/></svg><span id="prevText"></span></button>
+<button id="next"><svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7z"/></svg><span id="nextText"></span></button>
 <input id="seek" type="range" min="0" max="100" step="any" value="50">
 <strong id="pct"></strong>
 <select id="speed" aria-label="Speed"><option>0.25×</option><option selected>0.5×</option><option>1×</option><option>1.5×</option></select>
 </div>
-<div id="compareSequence" hidden><div class="row"><button id="quickReplay"></button><span class="sub" id="quickLabel"></span></div><div id="sequence"></div></div><div class="tools"><div id="tools" class="actions"></div><div id="fitBox" hidden><div class="row"><label><input type="checkbox" id="overlay"><span id="fitLabel"></span></label><strong id="scaleRead"></strong></div>
-<div id="fitDetails" hidden><div class="row"><label for="fine" id="fineLabel"></label><input type="range" id="fine" min="75" max="125" value="100"><output id="fineRead"></output><button id="resetFit"></button></div><p id="fitHelp"></p></div></div><p class="sub" id="alignStatus"></p><p class="sub" id="help"></p></div>
+<div id="compareLegend" hidden>
+ <span class="leg-out" id="yellowLeg"></span><span class="leg-in" id="tealLeg"></span><span id="compareUnits"></span>
+</div>
+<p id="pairedRanges" hidden class="sub"></p>
+<p id="pairedLimits" hidden></p>
+<p id="autoWarning" hidden></p>
+<div id="compareSequence" hidden><div class="row"><button id="quickReplay"></button><span class="sub" id="quickLabel"></span></div><details id="keyframes"><summary id="keyframesLabel"></summary><div id="sequence"></div></details></div>
+<div id="measureBox" hidden><div class="row"><label for="pickMeasure" id="measureName"></label><select id="pickMeasure"></select><label><input type="checkbox" id="drawMeasure" checked><span id="drawText"></span></label></div><div style="margin-top:6px"><label for="zoom" id="zoomName"></label><select id="zoom"></select></div><button id="returnEdge" hidden></button><button id="returnSupport" hidden></button><details class="explainer"><summary id="measureHelp"></summary><p id="location"></p><p id="key"></p></details><button hidden id="sideJump"></button></div>
+<details id="options"><summary id="videoSettings"></summary><div class="tools"><div id="tools" class="actions"></div><div id="fitBox" hidden><div class="row"><label><input type="checkbox" id="overlay"><span id="fitLabel"></span></label><strong id="scaleRead"></strong></div>
+<div id="fitDetails" hidden><div class="row"><label for="fine" id="fineLabel"></label><input type="range" id="fine" min="75" max="125" value="100"><output id="fineRead"></output><button id="resetFit"></button></div><p id="fitHelp"></p></div></div><p class="sub" id="alignStatus"></p><p class="sub" id="help"></p></div></details>
 </section>
-<section class="card"><section hidden id="phaseReview"><h2 id="phaseTitle"></h2><nav id="phasePick"></nav><p id="phaseHint"></p><div id="medians"></div><p id="finding"></p><p class="tip" id="practice"></p><p class="sub" id="limits"></p><div id="extrema" hidden></div><div id="skiFrames" hidden></div></section><div class="row" style="margin-top:12px"><h2 id="chartTitle"></h2><select id="metric"></select></div>
+<section class="card" id="observe"><section hidden id="phaseReview"><h2 id="phaseTitle"></h2><nav id="phasePick" aria-labelledby="phaseTitle"></nav><p id="phaseHint"></p><p id="finding"></p><p class="tip" id="practice"></p><p class="sub" id="limits"></p><details id="comparisonNumbers"><summary id="numberLabel"></summary>
+<div id="medians"></div><div id="extrema" hidden></div><div id="skiFrames" hidden></div></details></section><div class="row curveHeading"><h2 id="chartTitle"></h2><select id="metric"></select></div>
 <div class="readouts" id="readouts"></div>
 <div class="chart" id="chart"><canvas id="plot"></canvas></div>
 <nav class="phases" id="phases"></nav>
@@ -112,12 +127,14 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:720;letter-spacing:-.6px}h2{fo
 <div class="spread"><label><input type="checkbox" id="all"><span id="allLabel"></span></label><span id="spread"></span></div>
 <div id="notes"></div><p class="hint" id="definition"></p>
 </section></div>
+<details class="card wide" id="autoPanel" hidden><summary id="autoHead"></summary><p id="autoTag"></p><p class="sub" id="autoHelp"></p><div id="autoIntervals"></div></details>
+<div id="edgeSummary" hidden></div><div id="supportSummary" hidden></div><div id="skiSummary" hidden></div><div id="steerSummary" hidden></div><div id="balanceSummary" hidden></div><div class="sub" id="demoInfo"></div>
 <section class="card wide" hidden id="edgeGrid"><h2 id="edgeTitle"></h2><p class="sub" id="edgeTip"></p><div id="degrees"></div><div id="edgeRows"></div><p class="tip" id="edgeDrill"></p>
 <div id="flow" hidden><h2 id="flowTitle"></h2><p class="sub" id="flowIntro"></p><div id="pathView"></div><div id="pace"></div><p class="sub" id="paceHint"></p></div></section>
 <section class="card wide" id="dayPanel" hidden><h2 id="daysTitle"></h2><p class="sub" id="dayIntro"></p><div id="dayRows"></div><p id="dayHint" class="tip"></p><label><span id="dayLabel"></span> <input id="dayDate" type="date"></label><button id="daySave"></button><button id="dayOpen"></button><button id="dayClear"></button><input type="file" hidden id="dayFile" accept=".json,application/json"></section>
 <section class="card wide" id="supportGrid" hidden><h2 id="supportTitle"></h2><p class="sub" id="supportIntro"></p><div id="supportRows"></div><div class="tip"><b id="supportDrillTitle"></b><p id="supportDrill"></p></div></section>
 <section class="card wide" hidden id="skiGrid"><h2 id="skiTitle"></h2><p id="skiIntro" class="sub"></p><div id="skiRows"></div><div id="skiNotes" class="tip"></div></section><section class="card wide" hidden id="releaseSummary"><h2 id="releaseTitle"></h2><p id="releaseCaption" class="sub"></p><div id="releaseRows"></div></section>
-<section class="card wide"><div class="row"><h2 id="comparison"></h2><button class="smallbtn" id="release"></button></div>
+<section id="comparisonCard" class="card wide"><div class="row"><h2 id="comparison"></h2><button class="smallbtn" id="release"></button></div>
 <div class="analysis"><div><div id="stats" class="summary"></div><p class="sub" id="sample"></p><div class="tip" id="why"></div></div>
 <div id="table"></div></div></section>
 <section class="card wide"><div class="row"><h2 id="turnTitle"></h2><span class="sub" id="turnHelp"></span></div><div id="turns"></div>
@@ -129,7 +146,7 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:720;letter-spacing:-.6px}h2{fo
 'use strict';
 const $=id=>document.getElementById(id), runs=JSON.parse($('data').textContent), run=runs[0], list=runs.flatMap((r,j)=>r.turns.map(t=>({...t,run:j,n:t.frames.length})))
 const txt=(id,s)=>$(id).textContent=s, fill=(id,s)=>$(id).innerHTML=s
-let en=false, phased=true, playing=false, progress=.45, metric=1, anim=0, last=0
+let en=location.hash==="#lang=en", phased=true, playing=false, progress=.45, metric=1, anim=0, last=0
 const tr=(zh,eng)=>en?eng:zh, lang=pair=>pair[+en], fmt=v=>v==null?'—':v.toFixed(2), choose=k=>list[index[k]]
 let a=run.turns.findIndex(t=>t.peak===run.focus)
 if(a<0)a=Math.floor(run.turns.length/2)
@@ -147,13 +164,14 @@ const span=t=>t.edges.slice(1).map((v,i)=>v-t.edges[i])
 const demo=!!run.reference
 const sourceName=k=>k?lang(runs[k].label||['示范','Demo']):tr('我的滑行','My run')
 // Automatic runs keep measured cues separate from human observations.
+const replayOnly=(a,b)=>!!run.autoComparison&&(a.side!==b.side||a.candidate||b.candidate)
 function bestReference(a,k){
  const score=t=>{
   const timing=Math.abs(Math.log(t.n/a.n))
   const phase=Math.abs((t.peak-t.edges[0])/t.n-(a.peak-a.edges[0])/a.n)
-  return timing+phase+2*(1-t.coverage/100)+(t.candidate ? .5 : 0)
+  return timing+phase+2*(1-(t.coverage??0)/100)
  }
- return list.filter(t=>t.run===k&&t.side===a.side).sort((u,v)=>score(u)-score(v))[0]
+ return list.filter(t=>t.run===k&&t.side===a.side).sort((u,v)=>Number(!!u.candidate)-Number(!!v.candidate)||score(u)-score(v))[0]
 }
 function automaticOptions(){
  return metrics().map((label,m)=>{
@@ -164,19 +182,19 @@ function automaticOptions(){
  }).filter(Boolean)
 }
 function pairedCue(a,b,j,m){
+ if(replayOnly(a,b))return tr('只看回放，换成同方向且画面连续的弯再比较。','Replay only. Choose two clear turns in the same direction.')
  const pair=pairedBalance(a,b,j,m),x=pair.med(0,m),y=pair.med(1,m)
- if(x==null||y==null)return tr('本阶段可比画面不足。','Insufficient paired frames. ')
+ if(pair.rows.length<14||!Number.isFinite(x)||!Number.isFinite(y))return tr('可对照的画面太少。先看慢放，或换一个弯。','Too few matching frames. Replay slowly or choose another turn.')
  const d=x-y,mag=Math.abs(d).toFixed(1)
  const intro=tr('与示范相比，','Compared with the demo, ')
  if(m===18)return intro+tr('肩髋侧倾差相差 '+mag+'°。回看双手是否先于双腿摆动，单机位无法确认带转或反拧。','the roll gap differs by '+mag+'°. Watch hand movement relative to the legs. Yaw is unresolved.')
  if(m===22)return intro+tr('外内腿伸展差'+(Math.abs(d)<3?'相近。':(d<0?'小':'大')+mag+' 个百分点。')+(d< -3?'留意内腿是否及时回收，避免蹬直外膝。':'结合内收角看内膝是否随脚倾斜。'),'the reach gap '+(Math.abs(d)<3?'is similar. ':'is '+mag+' pp '+(d<0?'smaller. ':'larger. '))+(d< -3?'Review inside-leg shortening without locking the outside knee. ':'Check how the inside knee follows the foot. '))
- const inside=pairedBalance(a,b,j,25),diff=inside.med(0,25)-inside.med(1,25)
- const reach=pairedBalance(a,b,j,22)
- const support=reach.med(0,22)!=null&&reach.med(1,22)!=null?pairedCue(a,b,j,22):''
- const tip=d>=3&&diff< -3?tr('膝部更靠拢，内侧小腿倾斜少 '+Math.abs(diff).toFixed(1)+'°。检查内脚是否跟进较慢。','the shins converge more and inside tilt is '+Math.abs(diff).toFixed(1)+'° smaller. Check inside-foot timing. '):
- d>=3?tr('小腿向膝部收拢更明显。回看是否只把外膝压向内侧。','the shins converge more. Check for an inward push of the outside knee. '):
- tr('小腿内收角没有明显更大。慢放观察双脚是否一起倾向新弯。','shin convergence is not markedly greater. Replay how both feet tip. ')
- return intro+tip+support.replace(intro,'')
+ const inside=pairedBalance(a,b,j,25),left=inside.med(0,25),right=inside.med(1,25)
+ const diff=Number.isFinite(left)&&Number.isFinite(right)?left-right:null
+ if(d>=3&&diff!=null&&diff< -3)return tr('这一阶段，你的内侧小腿比示范少倾斜约 '+Math.abs(diff).toFixed(1)+'°。慢放时留意内脚是否稍晚跟上。','In this phase your inside shin tilts about '+Math.abs(diff).toFixed(1)+'° less than the demo. Check the timing of your inside foot in slow motion.')
+ if(d<=-3)return tr('你的小腿向膝部收拢的幅度比示范小。慢放观察两脚开始倾斜的先后。','Your shins converge less than in the demo. Replay the onset of both movements.')
+ return d>=3?tr('你的膝盖比示范更靠拢。慢放看看，两脚是否一起转向新弯。','Your knees appear closer together than in the demo. Replay to see if both feet tip together.'):
+ tr('两边的小腿方向差别不明显。慢放看看两脚是否一起转向新弯。','The shins show a similar pattern. Replay to check whether both feet tip together.')
 }
 function autoObservation(t,j,steer=false){
  const rows=t.metrics.slice(t.edges[j]-t.edges[0],t.edges[j+1]-t.edges[0])
@@ -189,11 +207,11 @@ function autoPanel(){
  if(!run.autoComparison)return
  const a=choose(0),b=choose(1)
  $('autoPanel').hidden=false
- txt('autoHead',tr('自动对照 · 转弯筛选与边界','Automatic comparison · Turn selection'))
+ txt('autoHead',tr('哪些弯被跳过了？查看和修正起止时间','Which turns were skipped? Review and edit timing'))
  txt('autoTag',tr('A 保留 '+run.turns.length+' 弯，B 保留 '+runs[1].turns.length+' 弯。星号为待核对候选。按同向、时长、峰值时机和覆盖率配对。','Kept '+run.turns.length+' A turns and '+runs[1].turns.length+' B turns. * Review candidate. Matched by direction, duration, peak timing and coverage.'))
- txt('autoHelp',tr('仅列出两次侧倾过零之间的区间或手动输入。首尾不完整弯不计。缺口为最长连续缺失帧数。若需补弯或修正，请将下方整组秒数粘贴到启动页的手动边界区，增删或修改后重跑。','Only intervals between lean crossings or user edits are listed. Partial ends excluded. Gap = longest dropout in frames. Copy a full list into the launcher, add or edit intervals and run again.'))
- const reasons=tr({ok:'保留',candidate:'候选 · 有缺口',missing:'覆盖不足或长缺口',mixed:'方向不稳或峰值靠边',shallow:'过短或倾角不足',uncertain:'缺口两端方向不明',manual:'自选'},
- {ok:'Kept',candidate:'Check dropout',missing:'Missing frames',mixed:'Unstable or peak near end',shallow:'Short or shallow',uncertain:'Unclear reversal',manual:'Edited'})
+ txt('autoHelp',tr('只列出两次换向之间的区间或手动标记的弯。缺口是最长连续缺失帧数。要调整起止时间，回到启动页点「调整选人或转弯时间，重新分析」，再在视频上标出要保留的弯。','Only intervals between reversals and manual turns are listed. Gap is the longest stretch of missing frames. To edit times, go back to the launcher, choose Change settings and analyze again, and mark the turns you want in the video.'))
+ const reasons=tr({ok:'保留',candidate:'候选 · 有缺口',missing:'覆盖不足或长缺口',mixed:'方向不稳或峰值靠边',short:'少于一秒',shallow:'过短或倾角不足',uncertain:'换向或边界证据不足',manual:'自选'},
+ {ok:'Kept',candidate:'Check dropout',missing:'Missing frames',mixed:'Unstable or peak near end',short:'Under one second',shallow:'Short or shallow',uncertain:'Unclear reversal',manual:'Edited'})
  const root=$('autoIntervals');root.replaceChildren()
  for(const [k,r] of runs.entries()){
   const section=document.createElement('section'),title=document.createElement('strong')
@@ -206,14 +224,21 @@ function autoPanel(){
    section.append(line)
   }
   const box=document.createElement('textarea')
-  box.rows=4;box.readOnly=true;box.setAttribute('aria-label',title.textContent)
-  box.value=r.turns.map(t=>[t.edges[0],t.edges[5]].map(n=>(n/30).toFixed(3)).join(' ')).join('\n')
+  const caption=document.createElement('label'),offset=r.sourceRange?.[0]||0
+  caption.textContent=tr('点选下方原片秒数，再复制到启动页','Select the original times (s) to copy to the launcher')
+  box.rows=4;box.readOnly=true;box.setAttribute('aria-label',title.textContent+' · '+caption.textContent)
+  box.value=r.turns.map(t=>[t.edges[0],t.edges[5]].map(n=>((n+offset)/30).toFixed(3)).join(' ')).join('\n')
   box.onclick=()=>box.select()
-  section.append(box);root.append(section)
+  caption.append(box);section.append(caption);root.append(section)
  }
+ const blocked=replayOnly(a,b)
+ $('comparisonCard').hidden=blocked
+ $('comparisonNumbers').hidden=blocked
+ $('guide').hidden=blocked
  const warning=a.side!==b.side?tr('方向不同，仅供回放。已关闭差值解读。','Different directions. Replay only. No comparison.'):
- a.candidate||b.candidate?tr('候选弯有缺口。请核对人物和方向，缺失帧不参与测量。','Candidate with a gap. Check identity and direction. Missing frames excluded.'):tr('视角、内外腿与阶段均由画面估计。','Views, leg assignment and phases are estimates.')
- txt('session',tr('A 我的滑行 · B 示范　/　自动筛选 '+run.turns.length+' × '+runs[1].turns.length+' 弯','A My run · B Demo　/　Selected '+run.turns.length+' × '+runs[1].turns.length+' turns'))
+ a.candidate||b.candidate?tr('带 * 的弯中途看不清。换一个没有星号的同向弯再比较。','A turn marked * has a gap. Pick two unstarred turns in the same direction to compare.'):tr('先核对视角。拍摄角度不同时，只观察动作顺序。','Check both views first. Different perspectives can change the angles.')
+ txt('session',tr('选你的一个弯，跟示范同步慢放。','Choose one of your turns and replay it alongside the demo.'))
+ $('autoWarning').classList.toggle('blocked',!!blocked)
  txt('autoWarning',warning)
  if(a.side!==b.side){
   txt('comparison',tr('方向不同 · 请另选示范','Different directions · Choose another demo'))
@@ -944,7 +969,7 @@ function coordinationReview(j){
   const p=document.createElement('p')
   p.textContent='AB'[k]+' · '+(run.autoComparison?autoObservation(t,j):lang(t.coordination[j]));notes.append(p)
  }
- const diff=pair.enough?pair.med(0,19)-pair.med(1,19):null
+ const diff=pair.med(0,19)!=null&&pair.med(1,19)!=null?pair.med(0,19)-pair.med(1,19):null
  const text=diff==null?tr('没有足够的共同正面帧，改看板头与板尾走向。','Not enough paired frontal views. Check tip and tail direction visually.'):
  Math.abs(diff)<3?tr('两侧小腿夹角的阶段差值较小，先观察两脚是否同步换边。','The shin angles are similar. Check how the feet tip together.'):
  diff>0?tr('你的小腿比示范更向膝部靠拢。留意内腿是否仍偏直、外膝是否先向内压。仅凭此项无法判断双板是否平行。','Your shins converge more. Check for a straighter inside leg or the outside knee pressing inward first. This cannot establish ski parallelism.'):
@@ -1090,7 +1115,7 @@ function supportReview(j){
  ])[j]
  const matched=b.side===a.side
  let comparison=matched&&front&&pair.enough?(run.autoComparison?pairedCue(a,b,j,22):lang(a.support[j-1]))+' ':''
- if(matched&&!front&&pair.enough){
+ if(matched&&!front&&pair.med(0,6)!=null&&pair.med(1,6)!=null){
   const delta=pair.med(0,6)-pair.med(1,6),d=Math.abs(delta).toFixed(1)
   comparison=Math.abs(delta)<.05?tr('相对髋高与示范相近。','Relative hip height matches the demo. '):
    tr('你的相对髋高比示范'+(delta>0?'高':'低')+d+' 个百分点。','Your relative hip height is '+d+' percentage points '+(delta>0?'higher':'lower')+' than the demo. ')
@@ -1164,7 +1189,7 @@ function edgeSetup(){
  if(!active)return
  $('compareSequence').hidden=false
  txt('quickReplay',tr('慢放本阶段 · 0.25×','Replay phase · 0.25×'))
- txt('quickLabel',tr('先看黄线，再看青线何时跟上','Compare the yellow and teal lines'))
+ txt('quickLabel',tr('观察两脚是否一起倾斜','Watch whether both feet tip together'))
  txt('location',tr('黄线为外腿，青线为内腿。弧线量踝到膝与画面竖直虚线的夹角。向弯内为正，右下角显示两腿均值。','Yellow outside, teal inside. Arcs show ankle-to-knee tilt from screen vertical. Inward is positive. The badge shows the mean.'))
  txt('key',tr('小腿倾斜是立刃线索。看不到板底与雪面的夹角，不能确定真实刃角或换刃瞬间。','Shin tilt is a cue only. The ski base and snow plane are unresolved, so edge angle and edge change remain unknown.'))
  txt('definition',tr('只在复核过的近正面画面测量。前屈、机位和坡向都会改变读数。请比较动作顺序，勿追求示范角度。','Reviewed frontal views only. Flexion, camera angle and slope affect these projections. Compare sequence without chasing a target angle.'))
@@ -1197,8 +1222,8 @@ function edgeSetup(){
 function edgeReview(j){
  const a=choose(0),b=choose(1),pair=pairedBalance(a,b,j,23)
  const front=j===1||j===2
- txt('phaseTitle',tr('立刃与换刃 · ','Edging · ')+stages()[j])
- txt('phaseHint',front?tr('同阶段配对中位数。外、内小腿相对竖直线；内收角为两者之差。','Paired medians. Shin tilts are relative to vertical. Convergence is their difference.'):tr('侧视时用髋高和画面顺序辅助复核。','Use hip height and the frame sequence in oblique views.'))
+ txt('phaseTitle',stages()[j]+tr('时看哪里？',' · What to watch'))
+ txt('phaseHint',front?tr('看两条小腿。点击上面的阶段，视频会跳到对应位置。','Watch both shins. Choose a phase above to jump to it in both videos.'):tr('侧视时用髋高和画面顺序辅助复核。','Use hip height and the frame sequence in oblique views.'))
  const labels=tr({23:'双腿均倾角',24:'外小腿',25:'内小腿',19:'小腿内收角',22:'伸展差',6:'相对髋高',1:'下肢倾角'},{23:'Mean tilt',24:'Outside',25:'Inside',19:'Convergence',22:'Reach gap',6:'Hip height',1:'Leg lean'})
  const ids=front?[24,25,23,19,22]:[6,1]
  const rows=ids.map(m=>{
@@ -1218,7 +1243,8 @@ function edgeReview(j){
  txt('finding',mismatch+height+(front&&run.autoComparison?pairedCue(a,b,j,19):front&&same&&pair.enough?lang(a.edging[j-1]):finding))
  txt('practice',tr(['先柔和放松旧外腿，让两脚从身下通过。','想象两只脚同时滚向新弯，内膝随脚走，别单独往里压外膝。','内腿渐收，内板贴雪，感受外脚支撑。别靠倒肩或锁膝增加角度。','继续引导板头走圆，逐渐减小倾斜，观察有无突然横推板尾。','保持踝膝灵活，连续换边，避免起身后停顿。'],
  ['Soften the old outside leg as both feet move underneath.','Roll both feet toward the new turn. Follow the inside foot with its knee. Avoid pushing the outside knee in.','Shorten the inside leg with ski contact and feel the outside foot. Avoid dropping the shoulder or locking the knee.','Round the finish, ease tilt gradually and check for an abrupt tail push.','Keep ankles and knees supple and change sides without a pause.'])[j])
- txt('limits',front?tr('配对覆盖 ','Paired coverage ')+pair.rows.length*5+tr('%。低于 70% 仅代表局部。','%. Below 70% is partial.'):tr('侧视不报告雪板刃角。','No ski edge angle in profile.'))
+ if(run.autoComparison&&front&&(!pair.enough||pair.rows.length<14))txt('practice','')
+ txt('limits',front?tr('本阶段选取 20 个时点，双方可见 '+pair.rows.length+' 个。','Both views visible at '+pair.rows.length+' of 20 sampled moments in this phase.'):tr('侧视画面只能看动作顺序。','Use side views to check the order of movements.'))
  $('extrema').replaceChildren()
  for(const [k,t] of [a,b].entries()){
   const p=document.createElement('p')
@@ -1278,7 +1304,7 @@ function trackDot(){
 }
 function daySummary(turns){
  return [-1,1].map(side=>{
-  const group=turns.filter(t=>t.side===side)
+  const group=turns.filter(t=>t.side===side&&!t.candidate)
   const mid=(t,m)=>{
    const vs=t.metrics.slice(t.edges[2]-t.edges[0],t.edges[3]-t.edges[0]).map(r=>r[m]).filter(Number.isFinite)
    return vs.length>=Math.max(4,(t.edges[3]-t.edges[2])*.4)?median(vs):null
@@ -1298,7 +1324,7 @@ function daysSetup(){
  const day={schema:'ski-day-1',date:run.id,sides:daySummary(list.slice(0,run.turns.length))}
  const labels=tr(['整弯时间 s','折返点 %','小腿内收 °','伸展差 %','内腿倾斜 °'],['Duration s','Reversal %','Convergence °','Reach gap %','Inside tilt °'])
  txt('daysTitle',tr('左右弯一致性与雪日对比','Symmetry and training days'))
- txt('dayIntro',tr('按画面左倾和右倾分组，显示中位数及样本弯数。角度和伸展差取弯中可见帧，覆盖至少 40%。每侧至少两弯；横向折返点按整弯时间计。','Grouped by screen lean. Medians with turn counts. Shaping angles and reach require 40% coverage. At least two turns per side. Reversal is a percentage of turn time.'))
+ txt('dayIntro',tr('按画面倾向分组，显示中位数和弯数。星号候选弯不计入雪日统计。角度和伸展差取弯中可见帧，覆盖至少 40%。每侧至少两弯；横向折返点按整弯时间计。','Medians by screen lean with counts. Starred candidates are excluded from day statistics. Shaping angles and reach require 40% coverage. At least two turns per side. Reversal is a percentage of turn time.'))
  const render=(d,ref)=>{
   const fmt=({v,n})=>v==null?'—':v.toFixed(1)+' ('+n+')'
   const diff=(a,b)=>a==null||b==null?'—':(a>b?'+':'')+(a-b).toFixed(1)
@@ -1435,9 +1461,9 @@ function phaseCoach(j){
  fill('phasePick',stages().map((v,i)=>'<button data-stage="'+i+'" aria-pressed="'+(i===j)+'">'+v+'</button>').join(''))
  $('extrema').hidden=metric<6
  $('skiFrames').hidden=metric<19||metric>=22
- if(run.autoComparison&&a.side!==b.side){
+ if(replayOnly(a,b)){
   txt('phaseTitle',stages()[j])
-  txt('phaseHint',tr('无同向配对，请另选示范。','No same-direction pair. Choose another demo.'))
+  txt('phaseHint',tr('选择两个同方向、没有星号的弯。','Choose two turns in the same direction without asterisks.'))
   for(const id of ['medians','extrema','limits','practice','skiFrames'])txt(id,'')
   txt('finding',tr('仅作画面回放，不评价技术差距。','Replay only. No technique comparison.'))
   updateStrip(j);return
@@ -1549,23 +1575,27 @@ function show(){
   $('alignStatus').textContent=switches.ghost&&metric<4&&$('drawMeasure').checked?tr('方向不同或关键点不足，暂不叠加。','Overlay hidden for opposite directions or missing points.'):''
  }
  const vals=[]
- const samples=list.slice(0,run.turns.length).map(t=>value(t,frame(t,progress))).filter(v=>v!=null)
+ const samples=list.slice(0,run.turns.length).filter(t=>!t.candidate).map(t=>value(t,frame(t,progress))).filter(v=>v!=null)
  const range=samples.length>=2?format(Math.min(...samples))+' – '+format(Math.max(...samples)):'—'
  txt('spread',tr('本次范围 ','Run range ')+range+' · n='+samples.length)
  for(let k=0;k<2;k++){
   const t=choose(k),i=frame(t,progress),j=stage(t,i),n=t.edges[0]+i
   const pole=t.pole&&n>=t.pole[0]&&n<t.pole[1]
   vals.push(value(t,i))
-  if(demo)txt('reading'+k,$('drawMeasure').checked?(vals[k]==null&&metric===22?tr('不测伸展差','No reach data'):vals[k]==null&&metric>=19?tr('正面不足','View unclear'):vals[k]==null&&metric===18?tr('角度不清','Unclear'):vals[k]==null&&metric>=7&&metric!==14?tr('侧视不足','No side view'):format(vals[k])):'')
-  txt('time'+k,(n/30).toFixed(2)+' s  ·  F'+n)
+  if(demo)txt('reading'+k,$('drawMeasure').checked?(vals[k]==null&&metric===22?tr('不测伸展差','No reach data'):vals[k]==null&&metric>=19?tr('正面不足','View unclear'):vals[k]==null&&metric===18?tr('角度不清','Unclear'):vals[k]==null&&metric>=7&&metric!==14?tr('侧视不足','No side view'):(metric===23?tr('均值 ','Mean '):'')+format(vals[k])):'')
+  txt('time'+k,(n/30).toFixed(2)+tr(' 秒',' s'))
+  $('time'+k).title=tr('第 '+n+' 帧','Frame '+n)
   txt('flag'+k,[k&&switches.mirror?tr('镜像','Mirror'):'',pole?tr('摆杖窗口','Pole swing'):'',!t.poses[i]?tr('遮挡 / 低可信','Low confidence'):t.poses[i].slice(2).includes(null)?tr('部分关节隐藏','Partial pose'):''].filter(Boolean).join(' · '))
-  txt('stage'+k,stages()[j]+' · '+Math.floor(100*(n-t.edges[j])/(t.edges[j+1]-t.edges[j]))+'%')
-  txt('status'+k,duration(t)+' · '+side(t))
+  txt('stage'+k,stages()[j])
+  txt('status'+k,side(t)+' · '+tr('整弯 ','Turn ')+duration(t))
   txt('note'+k,lang(t.notes[j])||sourceName(t.run)+' · '+stages()[j])
   paint(k)
   for(let m=1;m<=5&&i+m<t.n;m++)image(k,i+m)
  }
- const delta=vals.includes(null)||(run.autoComparison&&choose(0).side!==choose(1).side)?null:Math.abs(vals[0]-vals[1])
+ const currentStages=index.map((_,k)=>stage(choose(k),frame(choose(k),progress)))
+ const delta=!vals.every(Number.isFinite)||replayOnly(choose(0),choose(1))||
+  (run.autoComparison&&currentStages[0]!==currentStages[1])?null:
+  Math.abs(Number(vals[0].toFixed(1))-Number(vals[1].toFixed(1)))
  ;[...vals,delta].forEach((v,i)=>txt('val'+i,format(v)))
  if(demo&&(heightMetric(metric)||(metric>=20&&metric<=22)||(metric>=15&&metric<18))&&delta!=null)txt('val2',delta.toFixed(1)+tr(' 点',' pp'))
  $('seek').value=progress*100;txt('pct',Math.round(progress*100)+'%')
@@ -1581,7 +1611,7 @@ function show(){
 function icon(){
  const label=playing?tr('暂停','Pause'):tr('同步播放','Play together')
  $('play').title=label;$('play').setAttribute('aria-label',label)
- fill('play','<svg viewBox="0 0 20 20"><path d="'+(playing?'M4 3h4v14H4zm8 0h4v14h-4z':'M5 2l13 8-13 8z')+'"/></svg>')
+ fill('play','<svg aria-hidden="true" viewBox="0 0 20 20"><path d="'+(playing?'M4 3h4v14H4zm8 0h4v14h-4z':'M5 2l13 8-13 8z')+'"/></svg><span>'+label+'</span>')
 }
 function pause(){phaseEnd=null;playing=false;cancelAnimationFrame(anim);icon()}
 function seek(p){pause();progress=clamp(p);show()}
@@ -1699,16 +1729,28 @@ function refresh(){
  document.title='SkiCoach · '+tr('转弯周期','Turn cycles')+' · '+run.id
  txt('title',demo?tr('示范对照','Compare with a demo'):tr('转弯周期分析','Turn cycle analysis'))
  txt('session',[run.id,lang(run.task),lang(run.view),tr(run.turns.length+' / '+run.count+' 个完整弯',run.turns.length+' of '+run.count+' turns complete')].join('   /   '))
- txt('phase',tr('五阶段对齐','Align phases'));txt('whole',tr('整弯对齐','Whole turn'))
+ $('matchMode').setAttribute('aria-label',tr('两段视频如何对齐','How to align the two turns'))
+ $('phases').setAttribute('aria-label',tr('按转弯阶段跳转','Jump to a turn phase'))
+ txt('phase',tr('按阶段看动作','Match phases'));txt('whole',tr('按整弯看节奏','Match whole turns'))
+ $('phase').setAttribute('aria-pressed',phased);$('whole').setAttribute('aria-pressed',!phased)
+ txt('prevText',tr('上一帧','Previous frame'));txt('nextText',tr('下一帧','Next frame'))
+ txt('videoSettings',demo?tr('骨架、叠图与循环播放','Skeleton, overlays and looping'):tr('显示辅助线与循环播放','Guides and looping'))
+ txt('measureName',tr('对比什么','Measure'));txt('zoomName',tr('画面范围','View'))
+ txt('measureHelp',tr('怎么看画面标注？','How to read the guides'))
+ txt('numberLabel',tr('查看本阶段数据和证据','Inspect phase data and evidence'))
+ $('speed').setAttribute('aria-label',tr('播放速度','Playback speed'))
+
  $('phase').classList.toggle('on',phased);$('whole').classList.toggle('on',!phased)
  for(let k=0;k<2;k++){
   const sel=$('sel'+k);sel.replaceChildren()
   list.forEach((t,i)=>{
    if((k===0&&t.run)||(demo&&k===1&&!t.run))return
-   const option=new Option((demo?sourceName(t.run)+' · ':t.run?runs[t.run].id+' · ':'')+name(t)+' · '+side(t),i)
+   const label=demo?(k?tr('示范','Demo'):tr('我','Me'))+' · ':t.run?runs[t.run].id+' · ':''
+   const option=new Option(label+name(t)+(demo?'':' · '+side(t)),i)
    option.disabled=i===index[1-k]&&run.turns.length===1
    sel.add(option)
   })
+  sel.setAttribute('aria-label',demo?sourceName(k):tr('选择转弯 ','Select turn ')+'AB'[k])
   sel.value=index[k];sel.onchange=()=>select(k,+sel.value)
  }
  fill('tools',Object.keys(switches).map((key,i)=>'<label><input type="checkbox" id="'+key+'" '+(switches[key]?'checked':'')+'>'+tr(['镜像 B','骨架','板轴','B 参考虚影','差异高亮','循环'],['Mirror B','Skeleton','Ski axis','B shadow','Differences','Loop'])[i]+'</label>').join(''))
@@ -1717,10 +1759,15 @@ function refresh(){
   txt('help',demo?tr('仅测画面中的二维投影。角度和曲线沿用原弯方向，镜像只翻转画面。','2D projections only. Mirroring the view preserves turn-relative signs.') :switches.diff||switches.ghost?tr('B 按髋中点叠到 A。粉线标记投影偏移超过画宽 5% 的关节，不代表动作错误。','B aligns to A at the hips. Pink lines show offsets over 5% of the frame width, not technical faults.'):tr('方向键逐帧看 A，空格同步播放。计时和左右标签沿用原画面。','Arrows step A. Space plays both. Times and sides refer to the source.'))
  }
  help();icon()
- for(const [key,label] of Object.entries({next:tr('下一帧 A','Next A frame'),back:tr('上一帧 A','Previous A frame'),seek:tr('周期进度','Cycle progress'),metric:tr('分析指标','Metric')})){
+ for(const [key,label] of Object.entries({next:tr('下一帧','Next frame')+' · '+(demo?sourceName(0):'A'),back:tr('上一帧','Previous frame')+' · '+(demo?sourceName(0):'A'),seek:tr('周期进度','Cycle progress'),metric:tr('分析指标','Metric')})){
   $(key).title=label;$(key).setAttribute('aria-label',label)
  }
- txt('chartTitle',tr('动作曲线','Motion curves'))
+ txt('chartTitle',metric===23?tr('小腿平均倾角','Mean shin tilt'):tr('动作曲线','Motion curves'))
+ $('compareLegend').hidden=!demo||metric!==23||!$('drawMeasure').checked
+ txt('yellowLeg',tr('黄线 · 外腿','Yellow · outside'))
+ txt('tealLeg',tr('青线 · 内腿','Teal · inside'))
+ txt('compareUnits',tr('相对画面竖直线的倾角','Tilt from screen vertical'))
+ txt('keyframesLabel',tr('逐张查看这个阶段的画面','Inspect frames in this phase'))
  $('metric').replaceChildren(...automaticOptions());$('metric').value=metric
  fill('readouts',[0,1,2].map(i=>'<div><span>'+(i===2?tr('绝对差','Abs. gap'):'AB'[i]+' · '+name(choose(i)))+'</span><b id="val'+i+'"></b></div>').join(''))
  const phaseTime=(t,j)=>((t.edges[j+1]-t.edges[j])/30).toFixed(2)
@@ -1736,6 +1783,18 @@ function refresh(){
   return '<div class="turn"><button style="border:0;padding:0;width:100%" data-pick="'+i+'" aria-label="'+name(t)+'"><img src="data:image/webp;base64,'+t.frames[t.peak-t.edges[0]]+'" alt=""></button><div class="row"><b>'+name(t)+' · '+side(t)+'</b>'+duration(list[i])+'</div><p>'+tr('姿态有效 ','Pose coverage ')+(100*good/t.poses.length).toFixed(1)+'%</p><div class="row">'+[0,1].map(k=>'<button data-pick="'+i+'" data-k="'+k+'" class="'+(index[k]===i?'ab'[k]:'')+'">'+(index[k]===i?tr('当前 ','Current '):tr('选为 ','Set '))+'AB'[k]+'</button>').join('')+'</div></div>'
  }).join(''))
  fill('guide','<b id="goal"></b><p id="cue"></p>')
+ const clips=runs.flatMap((item,i)=>item.sourceRange?
+   [(demo?sourceName(i):'AB'[i])+' · '+item.sourceRange.map(f=>(f/30).toFixed(2)).join('–')+tr(' 秒',' s')]:[])
+ $('pairedRanges').hidden=!clips.length
+ if(clips.length)txt('pairedRanges',tr('画面从各自片段的开头计时。对应原片时间为 ','Each clock starts at the beginning of its clip. Original times for ')+clips.join(' / '))
+ const sections=runs.flatMap((item,i)=>{
+  const f=item.trackedSection
+  if(!f)return []
+  const times=(f.start/30).toFixed(2)+'–'+(f.end/30).toFixed(2)
+  return [sourceName(i)+' · '+times+tr(' 秒',' s')]
+ })
+ $('pairedLimits').hidden=!sections.length
+ if(sections.length)txt('pairedLimits',tr('有一段可能跟丢了人。对比只用以下时间内的弯。','Tracking was interrupted. Only turns in the listed intervals are compared. ')+sections.join(' / '))
  txt('method',tr('读图说明与测量边界','How to read the data'))
  const explanations=tr([
  '时间以 30 fps 工作副本为准。每弯取 101 个进度点，取该时刻所在帧，100% 停在本弯末帧。分阶段模式把每段分配到 20% 横轴，整弯模式保留原始时间比例。同步播放按较长的一段定速，短段会放慢。',
@@ -1754,7 +1813,7 @@ function refresh(){
  if(demo){
  if(run.dateLabel)txt('title',metric===23?tr('立刃与换刃','Edging')+' · '+run.dateLabel:metric===22?tr('外腿支撑','Outside support')+' · '+run.dateLabel:metric>=19?tr('双板协调','Ski coordination')+' · '+run.dateLabel:metric===18?tr('上下身分离','Upper/lower separation')+' · '+run.dateLabel:tr('示范对照','Compare with a demo')+' · '+run.dateLabel)
  document.title=tr('示范对照','Reference comparison')+' · Ski Coach'
- txt('session',tr('A 我的滑行 · B 示范　/　整弯看节奏，五阶段看动作。可在画面上方切换测量指标。','A My run · B Demo　/　Compare rhythm by whole turn or movement by phase. Select a measure above the clips.'))
+ txt('session',tr('A 我的滑行 · B 示范　/　整弯看节奏，五阶段看动作。画面下方可切换测量指标。','A My run · B Demo　/　Compare rhythm by whole turn or movement by phase. Select a measure below the clips.'))
  txt('turnTitle',tr('选择我的弯','Choose my turn'))
  txt('turnHelp',tr('点下方缩略图匹配同方向示范。也可在 B 菜单切换。','Select a thumbnail to match screen direction when possible. Change the demo in B.'))
  $('turns').querySelectorAll('[data-k="1"]').forEach(e=>e.remove())
@@ -1893,11 +1952,12 @@ $('chart').onpointerdown=e=>{$('chart').setPointerCapture(e.pointerId);scrub(e)}
 $('chart').onpointermove=e=>{if($('chart').hasPointerCapture(e.pointerId))scrub(e)}
 document.onkeydown=e=>{
  if($('cycles').hidden)return
- if(e.target.matches('input,select')||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.target.closest('input,select,dialog,textarea,summary')||e.altKey||e.metaKey||e.ctrlKey)return
  if(e.target.matches('button')&&e.code==='Space'&&e.target.matches(':focus-visible'))return
  if(e.code==='Space'){e.preventDefault();toggle()}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 }
+document.addEventListener('skicoach-help',pause)
 window.onresize=plot
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 const anchor=choose(0).peak-choose(0).edges[0]
@@ -1906,4 +1966,5 @@ progress=demo&&run.edging?position(choose(0),run.edging.frame-choose(0).edges[0]
 refresh()
 </script>
 <!--pose-panel-->
+<!--guide-->
 </body></html>

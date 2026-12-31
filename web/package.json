@@ -1,0 +1,22 @@
+{
+  "name": "skicoach-local-web",
+  "private": true,
+  "version": "3.4.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "portable": "node scripts/build.mjs && node scripts/portable.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.8",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2"
+  }
+}
