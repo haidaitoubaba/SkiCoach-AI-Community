@@ -8,7 +8,7 @@ Find out what to practise on your next run. TurnPeek reads a short ski video, te
 
 **[Open TurnPeek in your browser](https://haidaitoubaba.github.io/turnpeek/)**
 
-It runs on a phone or a computer in a current version of Safari or Chrome. There is nothing to install.
+It runs on a phone or a computer in a current version of Safari or Chrome. There is nothing to install. The interface starts in English, and 中文 at the top right switches to Chinese.
 
 ### Your first run
 
@@ -48,7 +48,7 @@ One camera sees a flat picture. TurnPeek cannot measure ski edge angle or pressu
 
 **[在浏览器打开弯弯看](https://haidaitoubaba.github.io/turnpeek/)**
 
-手机和电脑都能用，请使用较新版本的 Safari 或 Chrome。不用安装。
+手机和电脑都能用，请使用较新版本的 Safari 或 Chrome。不用安装。界面默认是英文，点右上角的**中文**就换成中文。
 
 ### 第一次使用
 

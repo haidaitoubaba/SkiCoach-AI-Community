@@ -19,7 +19,7 @@ const library=(()=>{
    const m=/^SkiCoach-(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)-[a-f0-9]{6}\.html$/.exec(name)
    return m?m[1]+'-'+m[2]+'-'+m[3]+' '+m[4]+':'+m[5]+':'+m[6]:''
  }
- function target(name){return name+(en?'#lang=en':'')}
+ function target(name){return name+(en?'':'#lang=zh')}
  function receiptList(){
    const latest=$('lastReport')
    latest.hidden=!recent.length
@@ -77,7 +77,7 @@ const library=(()=>{
   return Season.exampleTurn(day.turns,m.longer||day.turns[0].side)
  }
  function replayAt(day,turn){
-  return 'saved-'+day.clip+'.html#frame='+turn.p+(en?'&lang=en':'')
+  return 'saved-'+day.clip+'.html#frame='+turn.p+(en?'':'&lang=zh')
  }
  function feedbackRow({day,exercise,prior,different}){
   const row=element('li')
@@ -239,7 +239,7 @@ const library=(()=>{
     if(kind)condition.prepend(element('strong',kind+' · '))
     const secs=(day.frames/30).toFixed(1)+tr(' 秒',' s')
     const duration=element('span',(day.turns.length&&!day.replayOnly?day.turns.length+tr(' 弯 · ',' turns · '):'')+secs,'duration')
-    const href='saved-'+day.clip+'.html#frame='+(day.turns[0]?.p??0)+(en?'&lang=en':'')
+    const href='saved-'+day.clip+'.html#frame='+(day.turns[0]?.p??0)+(en?'':'&lang=zh')
     const go=link(tr('打开回放','Open replay'),href)
     go.setAttribute('aria-label',[day.date,condition.textContent,secs,go.textContent].join(' '))
     if(day.drill)condition.append(planButton(day,rows))

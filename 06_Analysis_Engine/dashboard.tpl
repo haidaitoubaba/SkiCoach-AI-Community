@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="ski-history-v1"><title>双板训练日志 · Ski Journal</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="ski-history-v1"><title>双板训练日志 · Ski Journal</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#eef3f4;color:#18323e}main{max-width:1160px;margin:auto;padding:20px 3% 72px}
 header,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.bar{justify-content:space-between}header{margin-bottom:16px}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:20px;margin-bottom:10px}h3{font-size:16px}a{color:#046a63;text-decoration:none;font-weight:600}button,select{font:inherit;font-size:14px;background:#e8f1f2;border-radius:8px;padding:8px 11px;border:0;color:#153842;max-width:100%;cursor:pointer}button.active,button:hover{color:white;background:#0b7067}
@@ -24,7 +24,7 @@ details{background:#f2f7f7;padding:13px;border-radius:10px}details p{margin:8px 
 <section id="days"><div class="bar"><h2 id="daytitle"></h2><b id="done"></b></div><p class="sub" id="store"></p><div id="plan"></div><div id="last"></div></section>
 </main><script>
 const R=@@sessions@@,S=@@skills@@,B=@@bones@@,$=id=>document.getElementById(id)
-let en=false;try{en=localStorage.getItem('ski-review-language')==='en'}catch{}
+let en=false;try{en=localStorage.getItem('ski-review-language')!=='zh'}catch{}
 const t=(z,e)=>en?e:z,l=p=>p[+en],h=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),v=p=>h(l(p)),txt=(id,z,e)=>$(id).textContent=t(z,e),opt=(i,x)=>'<option value="'+i+'">'+h(x)+'</option>'
 window.skiPoses={}
 let pos=0,running=false,start=0,cache=new Map(),loading=new Set(),lastPaint=0

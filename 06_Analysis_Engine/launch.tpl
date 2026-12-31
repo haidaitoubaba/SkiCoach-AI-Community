@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkiCoach · 分析滑雪视频</title>
@@ -460,7 +460,7 @@ main small,main .muted{font-size:14px;color:var(--muted)}
 </dialog>
 <script>
 const $=id=>document.getElementById(id), v=$('vid')
-let file=null, demo=null, point=null, en=new URLSearchParams(location.hash.slice(1)).get('lang')==='en', busy=false, result='', lastMessage=null
+let file=null, demo=null, point=null, en=new URLSearchParams(location.hash.slice(1)).get('lang')!=='zh', busy=false, result='', lastMessage=null
 let proposed=[[],[]], referencePoint=null, task=null
 const excerpts=[null,null]
 const tr=(a,b)=>en?b:a
@@ -550,8 +550,8 @@ function render(){
  $('stopRun').disabled=!!task?.stopping
  $('refName').textContent=demo?tr('示范 · ','Demo · ')+demo.name:''
  $('manual').href=en?'manual-en.html':'manual.html'
- $('trySample').href='sample.html'+(en?'#lang=en':'')
- if(result)$('report').href=result+(en?'#lang=en':'')
+ $('trySample').href='sample.html'+(en?'':'#lang=zh')
+ if(result)$('report').href=result+(en?'':'#lang=zh')
  for(const k of ['slide','reset','clear','addRef','removeRef','editA','editB','editRun','editDemo','pickRef','ref','clip','trimRun','trimDemo'])$(k).disabled=busy
  $('slide').setAttribute('aria-label',tr('拖动选择人物所在画面','Find a frame to select your skier'))
  $('bar').setAttribute('aria-label',tr('分析进度','Analysis progress'))

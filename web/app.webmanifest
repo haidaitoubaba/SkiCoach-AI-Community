@@ -1,6 +1,7 @@
 {
-  "name": "弯弯看 TurnPeek",
-  "short_name": "弯弯看",
+  "name": "TurnPeek",
+  "short_name": "TurnPeek",
+  "lang": "en",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f2f4f8",

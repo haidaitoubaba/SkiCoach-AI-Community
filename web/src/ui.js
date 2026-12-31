@@ -7,9 +7,10 @@ export const appURL = singleFile ? globalThis.skiBundle.app || '?review' : './'
 export const licenseURL = singleFile ? globalThis.skiBundle.license : './licenses.txt'
 
 const key = 'ski.lang'
-let selected = 'zh'
+// English unless the person has switched to Chinese on this device.
+let selected = 'en'
 try {
-  if (localStorage.getItem(key) === 'en') selected = 'en'
+  if (localStorage.getItem(key) === 'zh') selected = 'zh'
 } catch {}
 export const T = (zh, en) => (selected === 'zh' ? zh : en)
 export function changeLanguage() {
