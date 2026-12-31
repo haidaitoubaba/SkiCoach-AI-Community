@@ -1,17 +1,30 @@
 # SkiCoach AI Community
 
-[简体中文](README.zh-CN.md) · [Mac setup](docs/setup.md) · [Automatic reports](docs/quick.md) · [Changes](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [Web quick start](web/README.md) · [Mac manual](docs/user-manual.md) · [Mac setup](docs/setup.md) · [Reading measurements](docs/quick.md#reading-measurements) · [Changes](CHANGELOG.md)
 
-## Analyze your own video on Mac
+## What should I try on my next run?
 
-SkiCoach 2.1 follows a skier in your clip and saves a bilingual interactive HTML report. Use an Apple silicon Mac and **uv**. The first launch needs internet access to install Python, dependencies and the pose model. Analysis runs locally without Codex, an API key or a cloud account.
+Open [**TurnPeek**](https://haidaitoubaba.github.io/turnpeek/) on your phone or laptop. Video analysis runs on your device without a login, installation, API key or paid subscription. The first analysis downloads 45 to 60 MB of recognition tools, so use Wi-Fi. [Build or serve a copy](web/README.md).
 
-1. Extract the versioned source ZIP into its own writable folder. Keep earlier training folders separate.
-2. Double-click `SkiCoach.command` and keep Terminal open. See [setup and recovery](docs/setup.md) if it does not start.
-3. Choose a short MP4, MOV or M4V clip (up to 1 GB each). Add a demo clip if you want to compare turns. Select **Analyze and create report**.
-4. Open the result or reopen its HTML file in `02_Video_Analysis/Auto`. The report embeds images from your footage. Check them before sharing.
+1. Choose one continuous 15–30 second run filmed from the front or back and press **Start**. The app finds the skier by itself. If two people ski alike, pause and tap your own jacket first.
+2. Read the **Diagnosis**: your stage, what is going well and up to three things to practise, each with a drill. Check that the lines on the video follow you.
+3. **Turns** loops any turn slowly. **Angles** marks a measure on the video and shows its curve. **Compare** puts two turns side by side, from this run or from another video of yours.
+4. Tap **That is me. Save this run** to keep it in your season on this device. Film again under the same conditions to see how the priorities moved. See the [user manual](https://haidaitoubaba.github.io/turnpeek/manual.html).
 
-**One clip** gives you an automatic replay with tracking, turn estimates and projected angles. **Two clips** let you compare turns by phase and adjust the reference overlay. Check the skier and turn matches. If needed, copy the turn list into **Edit turns in seconds**, adjust the boundaries and analyze again. When the view allows it, compare both shins, leg extension and the path through the turn. Occlusion and differences in viewpoint can hide turns or make angles unreliable. A single camera cannot measure actual edge angle, exact edge change or foot pressure.
+The web app uses projected motion and timing. It cannot measure pressure, true edge angles or instructor levels, and it does not judge carving. A visible skier may have no reliably timed turns.
+
+## Optional Mac workflow
+
+This separate local preview runs on Apple silicon. Its storage and report files are independent of the web app.
+
+1. **Open SkiCoach.** For the source package, extract it into a writable folder, install [uv](docs/setup.md) and double-click `SkiCoach.command`. The first setup needs internet access. Keep Terminal open. If you already have the separate Mac preview app, open it directly on macOS 15 or later.
+2. **Choose ski video** and select **Start analysis**. Use one continuous MP4, MOV or M4V up to 1 GB. Select **Try a sample** to look around without a video.
+3. **Open report** and watch the run. Check the skier and the turn boundaries. Skip uncertain turns. Under **Next run**, replay the evidence and save the practice card. If the view is unclear, check the filming tips.
+4. **Log & compare** saves a checked run with its date and conditions. Film another run under similar conditions to check the practice. Return to **My season** to reopen your runs and back them up.
+
+For side-by-side playback select **Compare with a demo** before analysis. For a correction select **Edit turn times** and mark the changes of direction on the video. See [how to review a run](docs/quick.md). With one camera, the app cannot measure true edge angles, exact edge changes or pressure under a foot.
+
+The source launcher saves reports under `02_Video_Analysis/Auto`. Reports and video backups contain footage. Check what is visible before sharing.
 
 ## Optional reviewed journal
 

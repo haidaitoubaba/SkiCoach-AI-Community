@@ -8,6 +8,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import experience
+
 ENGINE = Path(__file__).resolve().parent
 SIZE = 448
 
@@ -139,12 +141,13 @@ def render(runs, output):
     if not runs or not runs[0]['turns'] or sum(len(r['turns']) for r in runs) < 2:
         raise ValueError('Two complete turns or a reference run are required')
     payload = json.dumps(runs, ensure_ascii=False, allow_nan=False, separators=(',',':'))
-    page = (ENGINE/'cycles.tpl').read_text().replace('@@runs@@',payload.replace('<',r'\u003c'))
+    page = experience.assemble(experience.load('cycles'),'compare' if runs[0].get('reference') else 'replay')
+    page = page.replace('<!--comparison-style-->',experience.load('comparison_style'))
     if runs[0].get('audit'):
         page = page.replace('<!--pose-panel-->',(ENGINE/'pose.tpl').read_text())
     page = page.replace('<!--trajectory-panel-->', (ENGINE/'trajectory.tpl').read_text().replace('<!--coach-->', (ENGINE/'coach.tpl').read_text()) if runs[0].get('route') else '')
     with output.open('x',encoding='utf-8') as f:
-        f.write(page)
+        f.write(page.replace('@@runs@@',payload.replace('<',r'\u003c')))
     print(output.resolve())
 
 

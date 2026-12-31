@@ -15,6 +15,7 @@ import camera
 import cycles
 import pose_compare
 import trajectory
+from sample_run import season_example
 
 N = 120
 TAG = '2000-01-01'
@@ -92,6 +93,7 @@ def make(root, output):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--season', action='store_true', help='Simulate three training days')
     args=parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        make(Path(tmp),args.output)
+        (season_example if args.season else make)(Path(tmp),args.output)

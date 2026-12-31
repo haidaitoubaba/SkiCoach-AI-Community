@@ -1,5 +1,9 @@
 """Conservative projected geometry for comparisons without a human review."""
 import json
+import zipfile
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from contextlib import nullcontext
 
 import cv2
 import numpy as np
@@ -74,20 +78,27 @@ def classify(t, data, vis, photos):
     t['forward']=side if t['sideFrames'] else None
     t['skiShots']=[[(x+y)//2] for x,y in zip(t['edges'],t['edges'][1:])]
     slopes=np.full(len(p),np.nan)
-    for x,y in t['sideFrames']:
-        for n in range(x,y):
-            img=cv2.imread(str(photos/f'{n}.jpg'),cv2.IMREAD_GRAYSCALE)
-            if img is not None:
-                slopes[n-a]=ski_line(img,p[n-a,11:])
-        for n in range(x,y):
-            i=n-a
-            recent=slopes[max(x-a,i-3):min(y-a,i+4)]
-            known=recent[np.isfinite(recent)]
-            if len(known)<3 or np.ptp(known)>.23:
-                continue
-            slope=float(np.median(known))
-            cx,cy=p[i,11:].mean(axis=0)/2
-            t['axes'][i]=[cx-32,cy+5-32*slope,cx+32,cy+5+32*slope]
+    packed=photos/'crops.zip'
+    storage=zipfile.ZipFile(packed,'r') if t['sideFrames'] and packed.exists() else nullcontext()
+    with storage as archive:
+        for x,y in t['sideFrames']:
+            for n in range(x,y):
+                if archive is None:
+                    img=cv2.imread(str(photos/f'{n}.jpg'),cv2.IMREAD_GRAYSCALE)
+                else:
+                    raw: np.ndarray = np.frombuffer(archive.read(f'{n}.jpg'),dtype=np.uint8)
+                    img=cv2.imdecode(raw,cv2.IMREAD_GRAYSCALE)
+                if img is not None:
+                    slopes[n-a]=ski_line(img,p[n-a,11:])
+            for n in range(x,y):
+                i=n-a
+                recent=slopes[max(x-a,i-3):min(y-a,i+4)]
+                known=recent[np.isfinite(recent)]
+                if len(known)<3 or np.ptp(known)>.23:
+                    continue
+                slope=float(np.median(known))
+                cx,cy=p[i,11:].mean(axis=0)/2
+                t['axes'][i]=[cx-32,cy+5-32*slope,cx+32,cy+5+32*slope]
     for i,pose in enumerate(t['poses']):
         if pose is None:
             continue
@@ -103,8 +114,15 @@ def classify(t, data, vis, photos):
 def motion(run, data, folder):
     """Skip unstable turns, withhold missing samples, and omit full scene images."""
     target=folder/'motion'
-    camera.estimate(folder/'Ski-Review.mp4',data,target,keep_scene=False)
+    video=folder/'Ski-Review.mp4'
+    if not target.exists():
+        with TemporaryDirectory(dir=folder) as temp:
+            staged=Path(temp)/'motion'
+            camera.estimate(video,data,staged,keep_scene=False)
+            staged.rename(target)
     meta=json.loads((target/'motion.json').read_text())
+    if meta.get('source')!=camera.signature(video,data):
+        raise ValueError('Camera data no longer matches the clip.')
     inverse=np.linalg.inv(np.array([u+[[0,0,1]] for u in meta['T']]))
     feet=trajectory.project(data[:,25:29].reshape(-1,2,2).mean(1),data,meta['scale'],inverse)
     feet[data[:,37]==0]=np.nan
@@ -121,22 +139,16 @@ def motion(run, data, folder):
             t['trace']=dict(index=spec['index'],window=spec['window'],xy=trajectory.pack(xy-xy[0]))
 
 
-def summaries(person):
-    """Choose a measurable starting point, preferring the most informative entry."""
+def summaries(person, reference=None):
+    """Start on a clear matching view. A larger measured gap is not better evidence."""
     turns=person['turns']
-    def gap(t):
-        a=t['edges'][0]
-        values=[]
-        for x,y in t['frontFrames']:
-            for pose in t['poses'][max(a,x)-a:y-a]:
-                if not pose:
-                    continue
-                p=np.array(pose).reshape(-1,2)
-                dx,dy=(p[9:11]-p[11:13]).T
-                if max(dy)<-5:
-                    values.append(float(-np.diff(np.degrees(np.arctan2(dx,-dy)))[0]))
-        return float(np.median(values)) if len(values)>=5 else -100
-    focus=max(turns,key=gap)
+    clean_sides={t['side'] for t in (reference or {}).get('turns',[]) if not t.get('candidate')}
+
+    def quality(t):
+        longest=max((y-x for x,y in t['frontFrames']),default=0)
+        return (not t.get('candidate'),t['side'] in clean_sides,longest>=5,
+                t.get('coverage',0),longest)
+    focus=max(turns,key=quality)
     person['autoComparison']=True
     def jump(t):
         x,y=max(t['frontFrames'],key=lambda r:r[1]-r[0],default=(t['peak'],t['peak']))
@@ -156,13 +168,10 @@ def single_readings(turns, data, vis, valid, photos):
     from cycles import measure
     result: list = [None]*len(data)
     for turn in turns:
-        if not turn['full']:
+        if not turn['edges']:
             continue
-        a,b,peak,side=(turn[key] for key in ('a','b','p','side'))
-        edges=[a,a+round((peak-a)*.28),a+round((peak-a)*.7),
-               peak+round((b-peak)*.30),peak+round((b-peak)*.74),b]
-        if min(np.diff(edges))<1:
-            continue
+        a,b,side=(turn[key] for key in ('a','b','side'))
+        edges=turn['edges']
         rows=data[a:b].copy()
         rows[:,37]=valid[a:b]
         t=dict(edges=edges,side=side,poses=[r[3:29].tolist() if r[37] else None for r in rows],

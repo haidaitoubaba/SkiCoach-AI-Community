@@ -39,3 +39,28 @@ assert.equal(pairedBalance(t,b,0,0).med(0,0),7)
 b.metrics[5][0]=null
 assert.equal(pairedBalance(t,b,0,0).med(0,0),null)
 """, text=True, check=True)
+
+    @unittest.skipUnless(shutil.which('node'), 'Browser calculations require Node')
+    def test_candidate_selection_and_missing_comparison_evidence(self):
+        page = (Path(__file__).resolve().parents[1]/'06_Analysis_Engine'/'cycles.tpl').read_text()
+        js=page[page.index('const replayOnly='):page.index('function automaticOptions(')]
+        js+=page[page.index('function median('):page.index('function bend(')]
+        js+=page[page.index('function pairedBalance('):page.index('function releaseOverview(')]
+        js+=page[page.index('function pairedCue('):page.index('function autoObservation(')]
+        subprocess.run(['node'],input=js+"""
+const assert=require('node:assert/strict')
+const run={autoComparison:true},tr=(zh,en)=>en
+const make=(run,v)=>({run,peak:10,n:60,edges:[0,20],side:1,coverage:100,
+ metrics:Array.from({length:20},()=>({19:v,25:null}))})
+const a=make(0,8),b=make(1,2),c={...b,candidate:true}
+const list=[a,c,b]
+b.n=130
+assert.equal(bestReference(a,1),b)
+assert.equal(replayOnly(a,c),true)
+assert.match(pairedCue(a,c,0,19),/Replay only/)
+assert.match(pairedCue(a,{...b,side:-1},0,19),/Replay only/)
+b.metrics.forEach(row=>row[25]=13)
+assert.doesNotMatch(pairedCue(a,b,0,19),/13.0/)
+for(const row of a.metrics.slice(0,7))row[19]=null
+assert.match(pairedCue(a,b,0,19),/Too few/)
+""", text=True, check=True)

@@ -1,0 +1,9 @@
+!index.html
+!manual.html
+dist/
+portable/
+node_modules/
+.cache/
+*.task
+*.tflite
+*.wasm

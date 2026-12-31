@@ -65,3 +65,7 @@ node_modules/
 *.mlpackage/
 /dist/
 .mypy_cache/
+
+# The two app icons are the only pictures kept in the source.
+!web/icon-180.png
+!web/icon-512.png

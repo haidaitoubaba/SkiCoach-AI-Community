@@ -35,7 +35,8 @@ class ReleaseNotes(unittest.TestCase):
 
     def test_incomplete_body(self):
         for token in ('SkiCoach.command', '#user-content-chinese', '/releases/download/',
-                      'docs/setup.md', '<a name="english"></a>'):
+                      'docs/setup.md', '<a name="english"></a>',
+                      'https://haidaitoubaba.github.io/turnpeek/'):
             with self.subTest(token=token), self.assertRaises(ValueError):
                 validate(self.notes.replace(token, '', 1), self.version)
         with self.assertRaises(ValueError):

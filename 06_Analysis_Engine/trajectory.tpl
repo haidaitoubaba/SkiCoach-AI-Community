@@ -365,11 +365,12 @@ for(const id of ['trailMap','arc']){
  c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))move(e)}
 }
 document.addEventListener('keydown',e=>{
- if(root.hidden||e.target.matches('input,select')||e.metaKey||e.altKey||e.ctrlKey)return
+ if(root.hidden||e.target.closest('input,select,dialog,textarea,summary')||e.metaKey||e.altKey||e.ctrlKey)return
  if(e.code==='Space'&&!e.target.matches('button:focus-visible')){e.preventDefault();toggleRoute()}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekRoute(cur+(e.key==='ArrowRight'?1:-1))}
 })
 window.addEventListener('resize',redraw)
+document.addEventListener('skicoach-help',halt)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
 <!--coach-->
 switchRoute(true)

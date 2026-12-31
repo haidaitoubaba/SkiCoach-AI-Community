@@ -2,26 +2,39 @@
 
 <a name="english"></a>
 
-## SkiCoach AI Community v2.1.0 · English
+## SkiCoach AI Community v3.4.0 · English
 
-Turn a ski clip into an interactive replay on your Apple silicon Mac. Follow the skier, pause on a turn or add your own demonstration clip to compare the same phase side by side. Analysis runs on your Mac without a Codex subscription or API key.
+Find out what to practise on your next run. TurnPeek reads a short ski video, tells you what stage you are at and what is going well, then ranks up to three things to work on, each with a drill. It is for recreational skiers on two skis, from snowplow to parallel. It is free, needs no account, and your video never leaves your device.
 
-**[Download SkiCoach-AI-Community-v2.1.0-source.zip](https://github.com/haidaitoubaba/SkiCoach-AI-Community/releases/download/v2.1.0/SkiCoach-AI-Community-v2.1.0-source.zip)**
+**[Open TurnPeek in your browser](https://haidaitoubaba.github.io/turnpeek/)**
 
-Choose the named ZIP above. It contains the source and a Mac launcher. You can skip the manifest, checksums and GitHub’s generic source archives. There is no standalone Mac installer.
+It runs on a phone or a computer in a current version of Safari or Chrome. There is nothing to install.
 
-### Start your first review
+### Your first run
 
-1. Extract the ZIP into a writable folder. If you use 2.0, keep your existing training folder and unpack 2.1 separately.
-2. Install **uv** following the [Mac setup guide](https://github.com/haidaitoubaba/SkiCoach-AI-Community/blob/v2.1.0/docs/setup.md). Double-click `SkiCoach.command` and keep Terminal open. First setup needs internet access for Python, dependencies and the pose model.
-3. In the local browser page, choose a short MP4, MOV or M4V clip (up to 1 GB per file). When several skiers appear, pause on a clear frame and click your skier. Optionally add a different demo clip with linked turns.
-4. Select **Analyze and create report**. Open the result in your browser. You can reopen the HTML file in `02_Video_Analysis/Auto` after closing the launcher.
+1. Film one skier from helmet to boots, from the front or from behind, at normal speed. Aim for 15 to 30 seconds and six linked turns.
+2. Open TurnPeek, choose the video and press **Start**. The first analysis downloads 45 to 60 MB, so use Wi-Fi. A 40 second clip then takes about a minute.
+3. Check that the lines on the video follow you, then read the **Diagnosis**.
+4. Use **Turns** to loop a turn slowly, **Angles** to mark a measure on the video, and **Compare** to see two turns side by side.
+5. Save the run. Film again under the same conditions and the record shows how your priorities moved.
 
-### What to check
+To use it on the hill without a signal, tap **Use offline** at the bottom of the page while you still have a connection.
 
-In a comparison, check which turns were selected. You can adjust A and B turn boundaries in seconds and rerun the comparison. When the footage allows it, compare shin tilt, leg extension and turn shape. Camera views and pairings are estimates. Match camera views and turn sizes. Occlusion can hide turns or leave measurements blank. Shin tilt and leg extension are two-dimensional cues. A single camera cannot measure ski edge angle, exact edge change, speed on snow or foot pressure. Detailed coaching observations and journal entries require separate review.
+### If you used the earlier web preview
 
-Bring your own videos. Setup downloads the model separately. Reports embed images from your clips. Check for bystanders and permission to share the demo before forwarding a report.
+The preview at the old address stays at 3.1. Records are kept per address, so export them from **Season** there and import the file at the new address.
+
+### Optional: the Mac version
+
+A separate version for Apple silicon Macs saves reports as files on your computer. Most people do not need it.
+
+**[Download SkiCoach-AI-Community-v3.4.0-source.zip](https://github.com/haidaitoubaba/SkiCoach-AI-Community/releases/download/v3.4.0/SkiCoach-AI-Community-v3.4.0-source.zip)**
+
+Extract the ZIP into a new folder, install **uv** following the [Mac setup guide](https://github.com/haidaitoubaba/SkiCoach-AI-Community/blob/v3.4.0/docs/setup.md) and double-click `SkiCoach.command`. The first setup needs internet access. Choose an MP4, MOV or M4V clip of up to 1 GB. Reports are saved in `02_Video_Analysis/Auto`. Keep the folder of an earlier version as it is.
+
+### What it cannot tell you
+
+One camera sees a flat picture. TurnPeek cannot measure ski edge angle or pressure under the feet, and it does not judge whether a turn is carved. Angles are estimates and are less certain when the skier is small in the picture. If you appear to be followed wrongly, choose yourself again before trusting the advice. It does not replace an instructor.
 
 [简体中文](#user-content-chinese)
 
@@ -29,25 +42,38 @@ Bring your own videos. Setup downloads the model separately. Reports embed image
 
 <a name="chinese"></a>
 
-## SkiCoach AI Community v2.1.0 · 简体中文
+## SkiCoach AI Community v3.4.0 · 简体中文
 
-在搭载 Apple 芯片的 Mac 上，选一段滑雪录像就能生成可交互回看的报告。你可以跟踪滑雪者、暂停查看某个弯，也可以加入自己的示范片，逐阶段并排对照。分析在本机完成，无需 Codex 订阅或 API 密钥。
+下一趟该练什么，拍一段视频就知道。弯弯看读一段滑雪短片，告诉你现在在哪个阶段、哪些做得好，再排出最该练的最多 3 件事，每件配一个练习。适合从犁式到平行转弯的双板爱好者。免费，不用注册，视频不离开你的设备。
 
-**[下载 SkiCoach-AI-Community-v2.1.0-source.zip](https://github.com/haidaitoubaba/SkiCoach-AI-Community/releases/download/v2.1.0/SkiCoach-AI-Community-v2.1.0-source.zip)**
+**[在浏览器打开弯弯看](https://haidaitoubaba.github.io/turnpeek/)**
 
-选上面这个带版本号的 ZIP 即可。里面有源码和 Mac 启动器。普通用户可以跳过清单、校验文件和 GitHub 默认生成的源码压缩包。本版没有独立的 Mac 安装程序。
+手机和电脑都能用，请使用较新版本的 Safari 或 Chrome。不用安装。
 
 ### 第一次使用
 
-1. 将 ZIP 解压到可以写入的文件夹。已使用 2.0 的用户请保留原训练目录，将 2.1 解压到新目录。
-2. 按[Mac 安装指南](https://github.com/haidaitoubaba/SkiCoach-AI-Community/blob/v2.1.0/docs/setup.md)准备好 **uv**。双击 `SkiCoach.command`，保持终端窗口开启。首次准备需要联网下载 Python、依赖和姿态模型。
-3. 在浏览器打开的本机页面选择 MP4、MOV 或 M4V 短片，每个文件不超过 1 GB。多人同框时，先暂停到清晰的画面，再点选自己。也可以另选一段有连续转弯的示范片。
-4. 点击**一键分析并生成报告**。在浏览器中打开结果。关闭启动器后，仍可到 `02_Video_Analysis/Auto` 重新打开 HTML 文件。
+1. 只拍一个人，从头盔拍到雪靴，正面或背面，原速。最好 15 到 30 秒、6 个连续的弯。
+2. 打开弯弯看，选这段视频，点**开始**。第一次分析要下载 45 到 60 MB，建议连 Wi-Fi。之后一段 40 秒的视频大约要一分钟。
+3. 先看一眼画面上的线是不是一直跟着你，再看**诊断**。
+4. **逐弯**可以循环慢放一个弯，**角度**把选中的量标在视频上，**对照**把两个弯左右并排。
+5. 保存这一趟。下次按同样条件再拍，记录里会显示这几件事有没有变化。
 
-### 怎样看结果
+雪场没有信号也想用，请在有网时先点页面底部的**离线使用**。
 
-对照时先核对选中的转弯。可以按秒调整 A 和 B 的转弯边界，重新分析。画面足够清晰时，可对比小腿倾斜、双腿伸展和弯形。视角和弯次配对为自动估计，尽量选择机位、弯幅相近的片段。遮挡可能导致漏弯或读数缺失。小腿倾斜和双腿伸展只能提供二维画面线索。单机位无法测出真实刃角、准确换刃时刻、雪面速度或脚底压力。详细教练评语和训练档案需另行复核。
+### 用过以前网页预览的朋友
 
-请自备录像，启动器会单独下载模型。报告包含所选录像的画面。转发前请检查是否拍到旁人，并确认可以分享示范片。
+旧地址停在 3.1。记录是按网址分开保存的，请在旧地址的**雪季记录**里导出，再到新地址导入。
+
+### 可选：Mac 版
+
+另有一个给 Apple 芯片 Mac 用的版本，把报告存成电脑上的文件。大多数人用不到。
+
+**[下载 SkiCoach-AI-Community-v3.4.0-source.zip](https://github.com/haidaitoubaba/SkiCoach-AI-Community/releases/download/v3.4.0/SkiCoach-AI-Community-v3.4.0-source.zip)**
+
+把 ZIP 解压到一个新文件夹，按[Mac 安装指南](https://github.com/haidaitoubaba/SkiCoach-AI-Community/blob/v3.4.0/docs/setup.md)装好 **uv**，双击 `SkiCoach.command`。首次准备需要联网。选 MP4、MOV 或 M4V 视频，每个不超过 1 GB。报告存在 `02_Video_Analysis/Auto`。旧版本的文件夹请原样保留。
+
+### 它看不出来的
+
+一个镜头只能看到平面画面。弯弯看量不出雪板立刃角和脚底压力，也不判断一个弯是不是 carving。角度是估计值，人在画面里越小，把握越低。如果线跟错了人，请先重新点选自己，再看建议。它不能代替教练。
 
 [English](#user-content-english)

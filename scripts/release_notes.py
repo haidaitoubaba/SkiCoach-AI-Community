@@ -5,6 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/haidaitoubaba/SkiCoach-AI-Community"
+SITE = "https://haidaitoubaba.github.io/turnpeek/"
 
 
 def validate(notes: str, version: str) -> None:
@@ -23,8 +24,8 @@ def validate(notes: str, version: str) -> None:
         reverse = nav[1 - index]
         if not section.strip().startswith(heading + "\n") or section.count(reverse) != 1:
             raise ValueError("Check version, heading and return navigation")
-        if re.findall(r"\]\(([^)]+)\)", section) != [asset, help_page, targets[1 - index]]:
-            raise ValueError("Check direct source download and versioned help for each language")
+        if re.findall(r"\]\(([^)]+)\)", section) != [SITE, asset, help_page, targets[1 - index]]:
+            raise ValueError("Check the web address, direct source download and versioned help for each language")
         if any(key not in section for key in ("SkiCoach.command", "02_Video_Analysis/Auto", "uv", "1 GB")):
             raise ValueError("Include requirements, launcher, upload limit and report path")
 

@@ -1,20 +1,21 @@
-# Ski Coach 2.1 · Local analysis
+# SkiCoach season preview
 
-[简体中文](#本机分析) · [Mac setup and repair](setup.md)
+[简体中文](#本机分析) · [User manual](user-manual.md) · [Mac setup and repair](setup.md)
 
-Extract the ZIP into a writable folder on an Apple silicon Mac. Install uv and double-click **SkiCoach.command**. First use downloads Python, dependencies and the model. Keep Terminal open. Analysis needs no Codex account, API key or subscription.
+With the source package, install uv on an Apple silicon Mac, extract to a writable folder and open **SkiCoach.command**. First setup downloads Python, dependencies and a model. Keep Terminal open and press Control+C when finished. The separate local preview app includes the model and needs macOS 15 or later.
 
-1. Choose a continuous MP4, MOV or M4V up to 1 GB. If several people are visible, pause and click the skier’s torso. Check that the tracker stays with that person throughout. This point applies only to clip A.
-2. Optionally add a different demo clip with linked turns. Select **Analyze and create report**. Keep the page open.
-3. Open the result or reopen the saved HTML under `02_Video_Analysis/Auto`. Press Ctrl+C in Terminal to stop. Single reports contain the full silent scene. Comparisons embed cropped turns from both clips. Check both for bystanders before sharing. Drill links open external sites.
+1. Choose a continuous MP4, MOV or M4V up to 1 GB. Pause and click your torso if more than one person is visible. Try a sample if you have no recording.
+2. Select **Start analysis**, then **Open report**. On **Replay**, watch from the start. Check who the box follows, the start and end of each complete turn and any missing frames. Leave uncertain turns out.
+3. Confirm your checks. Open **Next run** to see one practice or a filming tip. Save the practice card for the hill. Under **Log & compare**, save the date and conditions for a later comparison.
+4. Film a new run at normal speed. Reopen the earlier practice in **My season**. Record what you tried when the app asks. Same-day checks and changes across days are shown separately. A second edit of the same footage adds no evidence.
 
-### Reviewing a run
+### Correct a turn or compare a demonstration
 
-Turn off Follow to check identity. Inspect the skeleton and the current-frame measurements. The single-clip player uses lean peaks and offers six days of practice. A duration spread above 18% of the median prioritizes rhythm. This is a coaching cue only.
+From the launcher, expand **Edit turn times** and choose **Mark my turns**. Tap at each change of direction. Select a time to fine-tune it or paste the whole list of intervals. Use ordered, non-overlapping turns of at least one second. Analyze again to create a separate report. Clear marks to restore automatic timing.
 
-The comparison player looks for complete arcs between lean reversals. Select A to match B by screen direction, duration, peak time and coverage. Opposite directions allow playback only. Switch between whole-turn and five-phase alignment. The optional hip-centered skeleton scales uniformly with projected body length. Adjust it visually for differences in perspective.
+For side-by-side playback choose **Compare with a demo** before analysis. Check the person in each clip. Select a turn in A to match one in B by screen direction, duration, peak time and coverage. Opposite directions allow playback only. Switch between whole-turn and five-phase alignment. The optional hip-centered skeleton scales with projected body length. Adjust it visually for differences in perspective.
 
-Expand **Turn selection** to check estimated boundaries. A star marks an interval with a short dropout. Unreliable frames remain blank. To correct, add or remove a turn, copy the entire list for that clip into **Edit turns in seconds** on the launcher. Enter one start and end per line, ordered, at least one second each, without overlaps. Rerun with the same clips. Leave either list empty for automatic selection. Edited intervals still require visible movement. The original report stays unchanged.
+The source launcher saves HTML under `02_Video_Analysis/Auto`. Single-run reports embed the silent scene and comparison reports include cropped turns from both videos. Check for bystanders before sharing. Drill links open external sites.
 
 ### Reading measurements
 
@@ -28,21 +29,22 @@ Use the [review workflow](workflow.md) for human observations, verified ski dire
 
 # 本机分析
 
-[Mac 安装与修复](setup.md)
+[English](#skicoach-season-preview) · [用户手册](user-manual-zh.md) · [Mac 安装与修复](setup.md)
 
-在 Apple 芯片 Mac 上解压到可写目录，安装 uv，双击 **SkiCoach.command**。首次启动需要联网下载 Python、依赖和模型。保持终端打开。分析无需 Codex 订阅或 API 密钥。
+源码包请在 Apple 芯片 Mac 上解压到可写目录，安装 uv，双击 **SkiCoach.command**。首次准备需联网下载 Python、依赖和模型。保持终端打开，用完按 Control+C 退出。单独的本机预览应用已包含模型，需要 macOS 15 或更新版本。
 
-1. 选择连续拍摄的 MP4、MOV 或 M4V，每段上限 1 GB。多人同框时，暂停并点选目标躯干。点选仅作用于 A，回看时需要确认跟踪对象。
-2. 可选另一段连续转弯的示范片。点击「一键分析并生成报告」，等待完成。
-3. 打开结果，或在 `02_Video_Analysis/Auto` 重开 HTML。结束时在终端按 Ctrl+C。单片报告含完整无声画面，对照报告含双方裁剪片段。分享前检查旁人画面。训练链接会打开外部网站。
+1. 选一段连续拍摄的 MP4、MOV 或 M4V，每段上限 1 GB。多人同框时，暂停并点选自己的躯干。没有视频可点「先看示例」。
+2. 点「开始分析」，再点「打开复盘报告」。在「看回放」从头看，确认跟对人、每个完整弯的起止位置合理，检查画面中断的地方。拿不准的弯先跳过。
+3. 核对后勾选确认框。在「下一趟练什么」查看一个练习或补拍建议。可把练习卡带到雪场。在「记录与对比」填入日期和实际条件并保存。
+4. 用原速另拍一趟。在「我的雪季」重开上次的练习。看到提示时，记录自己试了什么。同一天看练习前后，跨天看多次变化。同一趟换个剪法不能验证效果。
 
-### 回看和修订
+### 调整分弯或对照示范
 
-单片关闭「跟随」可核对人物。逐帧看骨架、关节和体态指标。单片按侧倾峰值分段，生成六个雪日练习。时长极差超过中位数的 18% 时优先练节奏。
+在启动页展开「调整转弯时间」，点「在我的视频上标弯」。对着视频，在每次换向时点一下。选中时间可以微调，也可粘贴整组起止秒数。每弯至少一秒，按序且不重叠。再次分析会生成新报告。清除标记可恢复自动分弯。
 
-双片按侧倾过零筛选完整弯。选择 A 后，按画面倾向、用时、峰值时机和覆盖率匹配 B。方向不同时仅供回放。可切换整弯或五阶段对齐。示范虚影按投影身体长度等比缩放、髋部对齐，可再手动微调。
+想对照示范，在分析前点「添加示范片对照」，分别核对两段片里的滑雪者。选择 A 后，按画面倾向、用时、峰值时机和覆盖率匹配 B。方向不同时仅供回放。可切换整弯或五阶段对齐。示范骨架按投影身体长度等比缩放、髋部对齐，可再手动微调。
 
-展开「转弯筛选与边界」。星号表示有短时缺口的候选弯，缺失帧不计入测量。要补弯或调整边界，把相应影片的整组秒数复制到启动页「手动补弯或调整边界」。每行写起止秒数，每弯至少一秒，按序且不重叠。保留原片重新运行。任一栏留空即自动识别。手动区间仍须满足可见性要求，旧报告保留。
+源码启动器把 HTML 存在 `02_Video_Analysis/Auto`。单片报告含无声画面，对照报告含双方裁剪片段。分享前检查旁人画面。训练链接会打开外部网站。
 
 ### 如何读数
 

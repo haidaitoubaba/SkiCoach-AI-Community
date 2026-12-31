@@ -6,6 +6,11 @@ from ci_package import git, inputs
 
 def check_text(path: str, data: bytes) -> None:
     """Catch accidentally embedded output or credentials even in permitted files."""
+    if re.fullmatch(r'web/icon-(?:180|512)\.png', path):
+        # The app icons are the only pictures in the source: small PNG files and nothing else.
+        if not data.startswith(b'\x89PNG\r\n\x1a\n') or len(data) > 200_000:
+            raise ValueError('Review app icon: '+path)
+        return
     data.decode('utf-8')
     if b'\x00' in data or re.search(
             rb'/Users' rb'/[^/\s]+/|https://[\w.-]+\.workers\.dev/[A-Za-z0-9_-]{16,}'
@@ -29,6 +34,10 @@ def verify():
                 r'scripts/check_notes\.cjs|LICENSE|examples/demo.py|\.gitignore|[\w.-]+\.md|init_workspace\.py|SkiCoach\.command|'
                 r'\.github/workflows/(?:ci|release)\.yml|(?:scripts|tests)/\w+\.py|'
                 r'docs/[\w-]+\.md|skills/ski-coach/(?:SKILL\.md|agents/openai\.yaml|references/review\.md)|'
+                r'web/(?:\.gitignore|README\.md|Apache-2\.0\.txt|(?:index|manual)\.html|app\.css|app\.webmanifest|'
+                r'(?:mark|mark-night|icon)\.svg|icon-(?:180|512)\.png|'
+                r'package(?:-lock)?\.json|scripts/(?:build|portable|models)\.mjs|src/[a-z][a-z.-]*\.(?:js|tpl)|'
+                r'tests/[a-z][a-z-]*(?:\.test)?\.js)|'
                 r'06_Analysis_Engine/(?:\w+\.(?:py|tpl)|(?:drills|goals|words)\.json|requirements\.txt|model\.sha256)', path):
             raise ValueError('Review unexpected file: '+path)
         if path == 'SkiCoach.command' and meta.split()[0] != b'100755':
