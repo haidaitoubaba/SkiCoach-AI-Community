@@ -13,6 +13,7 @@ export function chapters() {
         T('点“开始”，保持页面在前台。不用选水平、方向、弯型或模型。', 'Press Start and keep the page in front. There is no level, direction, turn size or model to choose.'),
         T('结果页是一个视频加四个标签。“诊断”说你在哪个阶段、哪些做得好、最该练的最多 3 件事。“逐弯”点一个弯循环慢放。“角度”看具体的数字和画面标注。“对照”把两个弯左右并排比。', 'The result is one video with four tabs. Diagnosis gives your stage, what is going well and up to three things to practise. Turns loops any turn slowly. Angles shows the numbers and marks them on the picture. Compare puts two turns side by side.'),
         T('先看一眼画面上的线是不是一直跟着你。跟错了点“调整片段或选人”重新点选。', 'First check that the lines stay on you. If they follow someone else, use Adjust clip or skier and pick again.'),
+        T('界面默认是英文。点页面右上角的“中文”就换成中文，再点“EN”换回来，选择会留在这台设备上。', 'The interface starts in English. Tap 中文 at the top right for Chinese and EN to come back. The choice stays on this device.'),
         T('一趟只带一件事上雪道。在“诊断”里点“跟的是我，保存这一趟”，下次同样条件再拍一趟，就能看到这几件事有没有变化。', 'Take one thing to the hill at a time. In Diagnosis tap That is me. Save this run. Film again under the same conditions and you can see how those things moved.')
       ],
       T(

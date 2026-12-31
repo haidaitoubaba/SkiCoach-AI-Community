@@ -14,7 +14,7 @@ const historyPlot=(()=>{
  const delay=frames=>(frames/30).toFixed(2)+tr(' 秒',' s')
  function replay(day,turn,caption){
    const a=node('a',caption+' ↗','plain')
-   a.href='saved-'+day.clip+'.html#frame='+(turn?.p??0)+(en?'&lang=en':'')
+   a.href='saved-'+day.clip+'.html#frame='+(turn?.p??0)+(en?'':'&lang=zh')
    a.target='_blank'
    a.rel='noopener noreferrer'
    return a

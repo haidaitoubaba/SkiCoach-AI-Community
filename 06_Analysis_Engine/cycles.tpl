@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkiCoach · 转弯周期</title>
 <style>
 *{box-sizing:border-box}body{--a:#007b79;--b:#bc510a;--ink:#142d40;--sub:#536d7e;--line:#dae4ea;margin:0;background:#f1f5f8;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -146,7 +146,7 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:720;letter-spacing:-.6px}h2{fo
 'use strict';
 const $=id=>document.getElementById(id), runs=JSON.parse($('data').textContent), run=runs[0], list=runs.flatMap((r,j)=>r.turns.map(t=>({...t,run:j,n:t.frames.length})))
 const txt=(id,s)=>$(id).textContent=s, fill=(id,s)=>$(id).innerHTML=s
-let en=location.hash==="#lang=en", phased=true, playing=false, progress=.45, metric=1, anim=0, last=0
+let en=location.hash!=="#lang=zh", phased=true, playing=false, progress=.45, metric=1, anim=0, last=0
 const tr=(zh,eng)=>en?eng:zh, lang=pair=>pair[+en], fmt=v=>v==null?'—':v.toFixed(2), choose=k=>list[index[k]]
 let a=run.turns.findIndex(t=>t.peak===run.focus)
 if(a<0)a=Math.floor(run.turns.length/2)

@@ -116,7 +116,7 @@ async function walkBack(ctx, sample, en) {
   const page = await ctx.newPage()
   const body = source.slice(0,start) + JSON.stringify(run).replaceAll('<','\\u003c') + source.slice(end)
   await page.route(root+'check-gap.html', route => route.fulfill({contentType:'text/html; charset=utf-8', body}))
-  await page.goto(root+'check-gap.html'+(en?'#lang=en':''))
+  await page.goto(root+'check-gap.html'+(en?'':'#lang=zh'))
   await page.waitForFunction(() => document.getElementById('v').readyState >= 2)
   const inspect = async () => {
     await page.click('#reviewQuality')

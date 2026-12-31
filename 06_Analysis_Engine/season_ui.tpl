@@ -443,7 +443,7 @@ const seasonUI = (() => {
     link.hidden=!show||!connected
     if(!show)return false
     if(connected){
-      link.href='saved-'+prior.clip+'.html#frame=0'+(en?'&lang=en':'')
+      link.href='saved-'+prior.clip+'.html#frame=0'+(en?'':'&lang=zh')
       link.textContent=result.retest?L('看练习前录像 ↗','Replay before drill ↗'):L('看上次录像 ↗','Replay prior run ↗')
     }
     const what=prior.drill?cueText(prior.drill,Season.measure(prior))[0]:''
@@ -513,7 +513,7 @@ const seasonUI = (() => {
         node.querySelector('span').textContent=text
       }
       here.onclick=()=>{showVideo();jump(item.frame)}
-      there.href='saved-'+match.clip+'.html#frame='+item.earlier+(en?'&lang=en':'')
+      there.href='saved-'+match.clip+'.html#frame='+item.earlier+(en?'':'&lang=zh')
     }
     nav.replaceChildren(...footage.pairs.map((_,i)=>{
       const button=document.createElement('button')
@@ -586,14 +586,14 @@ const seasonUI = (() => {
         clips.replaceChildren()
         if(!day.turns.length){
           const all=document.createElement('a')
-          all.href='saved-'+day.clip+'.html#frame=0'+(en?'&lang=en':'')
+          all.href='saved-'+day.clip+'.html#frame=0'+(en?'':'&lang=zh')
           all.target='_blank';all.rel='noopener noreferrer'
           all.textContent=L('看整段录像 ↗','Watch full video ↗')
           clips.append(all)
         }
         for(const t of day.turns){
           const link=document.createElement('a')
-          link.href='saved-'+day.clip+'.html#frame='+t.p+(en?'&lang=en':'')
+          link.href='saved-'+day.clip+'.html#frame='+t.p+(en?'':'&lang=zh')
           link.rel='noopener noreferrer'
           link.target='_blank'
           link.textContent=L('第 '+t.num+' 弯','Turn '+t.num)+(t.reviewed?'*':'')+' · '+seconds(t.p)+' ↗'
@@ -634,7 +634,7 @@ const seasonUI = (() => {
         L('记录文件没有视频。请找出当天的原片，不确定就只看两趟。','This log has no video. Find the original recording or stay with the two-run comparison.'))
     link.hidden=!connected||!!d.synthetic
     if(!link.hidden){
-      link.href='saved-'+day.clip+'.html#frame=0'+(en?'&lang=en':'')
+      link.href='saved-'+day.clip+'.html#frame=0'+(en?'':'&lang=zh')
       link.textContent=L('回看 '+date+' 的录像 ↗','Replay '+date+' ↗')
     }else link.removeAttribute('href')
     txt('thirdCheckText',d.synthetic?L('模拟已核对这三趟','Simulate checking all three runs'):
@@ -1030,7 +1030,7 @@ const seasonUI = (() => {
         const marked=new Map(prior.hands)
         const matching=prior.turns.filter(t=>t.side===side)
         const example=matching.find(t=>marked.get(t.num)==='near')||matching[0]||prior.turns[0]
-        oldHand.href='saved-'+prior.clip+'.html#frame='+example.p+(en?'&lang=en':'')
+        oldHand.href='saved-'+prior.clip+'.html#frame='+example.p+(en?'':'&lang=zh')
         txt('priorHandFrame',L('看上次第 '+example.num+' 弯的手位 ↗','Check hands in prior turn '+example.num+' ↗'))
         oldHand.hidden=false
         nextAction.hidden=true
@@ -1068,7 +1068,7 @@ const seasonUI = (() => {
     $('undoUpdate').hidden=!canCorrect||!previousCopy||editing
     $('undoUpdate').disabled=$('cancelUpdate').disabled=pendingSave||blocked||loading
     $('openOriginal').hidden=!connected||!saved||canCorrect
-    $('openOriginal').href='saved-'+d.clip+'.html#frame=0'+(en?'&lang=en':'')
+    $('openOriginal').href='saved-'+d.clip+'.html#frame=0'+(en?'':'&lang=zh')
     txt('openOriginal',L('打开已保存的原记录','Open the saved run'))
     $('saveMac').hidden=!writable||!connected||editing
     const allow=!detached&&!loading&&!pendingSave&&ready&&(verified||archive)&&(!duplicate||similar)&&history.days.length<366

@@ -2,6 +2,7 @@
 
 - Open [TurnPeek](https://haidaitoubaba.github.io/turnpeek/) on a phone or computer, choose a ski video and press Start. It names your stage, says what is going well and ranks up to three things to practise, each with a drill. Videos stay on your device.
 - The result is one video with four tabs: Diagnosis, Turns, Angles and Compare. Compare lines up two turns side by side with skeleton, marking and numbers.
+- The interface starts in English in the browser and on the Mac. Switch to Chinese at the top right and the browser remembers it.
 - The Mac launcher gains a guided start, an offline sample, turn time editing and a season log with backups. Reports skip turns it could not follow clearly.
 - The earlier web preview address stays at 3.1 and is no longer updated. Export your records there and import them at the new address. [Web guide](web/README.md) · [Mac setup](docs/setup.md)
 
@@ -9,6 +10,7 @@
 
 - 在手机或电脑上打开[弯弯看](https://haidaitoubaba.github.io/turnpeek/)，选一段滑雪视频，点“开始”。它会告诉你在哪个阶段、哪些做得好，再排出最该练的最多 3 件事，每件配一个练习。视频不离开你的设备。
 - 结果页是一个视频加四个标签：诊断、逐弯、角度、对照。对照把两个弯左右并排，都有骨架、标注和数字。
+- 网页版和 Mac 版的界面默认是英文。点右上角换成中文，网页版会记住你的选择。
 - Mac 启动器增加了上手引导、离线示例、调整转弯时间，以及可以备份的雪季记录。没有跟清楚的弯，报告会跳过。
 - 以前的网页预览地址停在 3.1，不再更新。请在旧地址导出记录，再到新地址导入。[网页说明](web/README.md) · [Mac 安装](docs/setup.md)
 

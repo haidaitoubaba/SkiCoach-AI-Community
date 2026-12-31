@@ -2,7 +2,7 @@ const d=JSON.parse(document.getElementById('sc-replay-v1').textContent),f=d.fram
 const $=id=>document.getElementById(id),v=$('v'),stage=$('stage'),curve=$('curve')
 const params=new URLSearchParams(location.hash.slice(1))
 let previewStop=null,gapBox=null,decoded=v.readyState>=2
-let en=params.get('lang')==='en',idx=-1,lock=null,prevFrame=-1,page='review',requested=null
+let en=params.get('lang')!=='zh',idx=-1,lock=null,prevFrame=-1,page='review',requested=null
 const L=(a,b)=>en?b:a,pair=a=>a[+en],txt=(key,s)=>$(key).textContent=s
 const on=k=>$(k).classList.contains('active'),dur=t=>(t.b-t.a)/30
 const metric=(name,val)=>'<div><small>'+name+'</small><b>'+val+'</b></div>'
