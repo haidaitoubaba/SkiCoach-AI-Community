@@ -299,7 +299,7 @@ function diagnosis(lesson) {
   const stage = lesson.stage ? stages()[lesson.stage] : null
   const n = lesson.numbers
   const parts = []
-  if (lesson.key === 'film') return { head: T('这段还看不清', 'Not enough to go on'), text: copy(lesson).seen + copy(lesson).why }
+  if (lesson.key === 'film') return { head: T('这段还看不清', 'Not enough to go on'), text: copy(lesson).seen + T('', ' ') + copy(lesson).why }
   const size = { short: T('短弯', 'short turns'), shortish: T('短到中弯', 'short to medium turns'), medium: T('中弯', 'medium turns'), large: T('大弯', 'long turns') }[lesson.size]
   const pace = lesson.pace ?? lesson.areas.find((a) => a.numbers.pace)?.numbers.pace
   if (n.turns >= 3)
@@ -319,7 +319,7 @@ function diagnosis(lesson) {
       ? T(`最影响下一步的是“${names[0]}”，其次是下面另外 ${lesson.areas.length - 1} 件。`, `What holds you back most is “${names[0]}”, followed by the ${lesson.areas.length === 2 ? 'one' : 'two'} below.`)
       : T(`基础是稳的，下一步可以练“${names[0]}”。`, `The basics hold. The next step is “${names[0]}”.`)
   )
-  return { head: stage ? T('你现在在：', 'You are at: ') + stage : T('这一趟', 'This run'), text: parts.join('') }
+  return { head: stage ? T('你现在在：', 'You are at: ') + stage : T('这一趟', 'This run'), text: parts.join(T('', ' ')) }
 }
 
 export function lessonHTML(report, lesson, answers = {}, open = lesson.areas[0].key) {
