@@ -29,6 +29,12 @@ class ReleaseNotes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_text('fixture.tpl', data)
 
+    def test_packaging_accepts_only_the_reviewed_picture(self):
+        picture = (Path(__file__).resolve().parents[1] / 'web/share.jpg').read_bytes()
+        check_text('web/share.jpg', picture)
+        with self.assertRaises(ValueError):
+            check_text('web/share.jpg', picture + b'x')
+
     def test_stale_release(self):
         with self.assertRaises(ValueError):
             validate(self.notes, 'v0.0.0')

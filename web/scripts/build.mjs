@@ -68,6 +68,9 @@ const notices = [
 ]
 put('licenses.txt', notices.join('\n\n'))
 const manifest = Object.fromEntries([...files].map(([k, v]) => [k, sha(v)]))
+// Only link previews on other sites read this picture, so it is added after the
+// offline list is made and is not stored on the visitor's device.
+put('share.jpg', await read('share.jpg'))
 const worker = await read('src/offline.worker.js')
 const pages = Object.fromEntries(
   ['index.html', 'manual.html'].map((name) => [name, files.get(name).toString('utf8')])

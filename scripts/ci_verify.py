@@ -4,12 +4,19 @@ import re
 import zipfile
 from ci_package import git, inputs
 
+SHARE_PICTURE = 'd52653bec3a005248dfc06bc2934fa529dac03a09ba515335b7cba5006c3b71c'
+
 def check_text(path: str, data: bytes) -> None:
     """Catch accidentally embedded output or credentials even in permitted files."""
     if re.fullmatch(r'web/icon-(?:180|512)\.png', path):
-        # The app icons are the only pictures in the source: small PNG files and nothing else.
+        # Besides the app icons, the source holds one reviewed picture, checked below.
         if not data.startswith(b'\x89PNG\r\n\x1a\n') or len(data) > 200_000:
             raise ValueError('Review app icon: '+path)
+        return
+    if path == 'web/share.jpg':
+        # A photo of a person, approved for the link preview. Any other picture needs its own review.
+        if hashlib.sha256(data).hexdigest() != SHARE_PICTURE:
+            raise ValueError('Review the changed share picture, then update SHARE_PICTURE: '+path)
         return
     data.decode('utf-8')
     if b'\x00' in data or re.search(
@@ -35,7 +42,7 @@ def verify():
                 r'\.github/workflows/(?:ci|release)\.yml|(?:scripts|tests)/\w+\.py|'
                 r'docs/[\w-]+\.md|skills/ski-coach/(?:SKILL\.md|agents/openai\.yaml|references/review\.md)|'
                 r'web/(?:\.gitignore|README\.md|Apache-2\.0\.txt|(?:index|manual)\.html|app\.css|app\.webmanifest|'
-                r'(?:mark|mark-night|icon)\.svg|icon-(?:180|512)\.png|'
+                r'(?:mark|mark-night|icon)\.svg|icon-(?:180|512)\.png|share\.jpg|'
                 r'package(?:-lock)?\.json|scripts/(?:build|portable|models)\.mjs|src/[a-z][a-z.-]*\.(?:js|tpl)|'
                 r'tests/[a-z][a-z-]*(?:\.test)?\.js)|'
                 r'06_Analysis_Engine/(?:\w+\.(?:py|tpl)|(?:drills|goals|words)\.json|requirements\.txt|model\.sha256)', path):
