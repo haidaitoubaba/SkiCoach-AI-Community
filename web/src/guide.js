@@ -357,8 +357,8 @@ export function chapters() {
         'Keep your records and original videos backed up separately. Sharing with other applications is your choice.'
       )
     ),
-    singleFile
-      ? c(
+    ...(singleFile
+      ? [c(
           'offline',
           T('本地文件版怎么用？', 'How does this local copy work?'),
           T(
@@ -387,18 +387,52 @@ export function chapters() {
             '换版本前请备份。保留的视频或画面不会随记录迁移。',
             'Export before updating. Local videos and stills do not travel with your records.'
           )
-        )
-      : c(
-          'offline',
-          T('雪场没网可以用吗？', 'Can I use this without a signal?'),
+        )]
+      : [c(
+          'homescreen',
+          T('怎么放到手机桌面上？', 'How do I add this to my phone’s home screen?'),
           T(
-            '可以提前准备。在有网时点页脚“离线使用”，存好后关掉网络，重新打开原网址试一次。',
-            'Prepare ahead of time. While connected, choose Use offline in the footer. After it finishes, turn off networking and try the same address again.'
+            '添加一次，以后点图标就能打开，和普通 App 一样。',
+            'Add it once. After that it opens from its own icon, like any other app.'
           ),
           [
             T(
-              '缓存网页、手册和动作模型约 62 MB。视频和训练记录与这份缓存分开。移除离线文件不删除训练记录。',
-              'The page, manual and model use about 62 MB. This cache is separate from your clips and season. Removing offline files leaves your records intact.'
+              'iPhone：用 Safari 打开这个网址，点地址栏左边的按钮，再点共享。有的 iPhone 会直接显示共享按钮。点“查看更多”，再点“添加到主屏幕”。让“作为网页 App 打开”保持打开，最后点“添加”。',
+              'iPhone: open this address in Safari. Tap the button left of the address, then Share. Some iPhones show the Share button directly. Tap View More, then Add to Home Screen. Keep Open as Web App switched on and tap Add.'
+            ),
+            T(
+              '安卓手机：用 Chrome 打开这个网址，点右上角的“更多”，再点“安装并创建快捷方式”，然后点“安装”。',
+              'Android: open this address in Chrome. Tap More at the top right, then Install and create shortcut, then Install.'
+            ),
+            T(
+              'iPhone 的图标和 Safari 分开保存训练记录、设置和离线文件。请固定从图标打开。之前在 Safari 里存过记录的，先在“我的雪季”导出备份，再到图标里导入。',
+              'On iPhone, the icon and Safari keep separate training records, settings and offline files. Always open it from the icon. If you already saved runs in Safari, export a backup from My season and import it after opening the icon.'
+            )
+          ],
+          T(
+            '在 iPhone 上删除图标，会同时删除存在里面的训练记录。删除前先导出备份。',
+            'Deleting the icon on iPhone also deletes the training records stored in it. Export a backup first.'
+          )
+        ),
+        c(
+          'offline',
+          T('雪场没网可以用吗？', 'Can I use this without a signal?'),
+          T(
+            '可以，要在有网时先准备好。手机上先添加到主屏幕，再从图标打开，滑到最下面点“离线使用”，再点“准备离线文件”。',
+            'Yes, if you prepare while connected. On a phone, add it to the home screen first and open it from the icon. Scroll to the bottom, tap Use offline, then Prepare offline files.'
+          ),
+          [
+            T(
+              '看到“离线文件已准备”后，打开飞行模式，关掉再重新打开，选一段视频试一次。电脑上请用原来的浏览器和网址打开。',
+              'When you see Offline files ready, turn on airplane mode, close it, open it again and try a video. On a computer, use the same browser and address.'
+            ),
+            T(
+              'iPhone 上一定要从图标里准备。在 Safari 里准备的离线文件，图标用不了。',
+              'On iPhone, prepare the files inside the app opened from the icon. Files prepared in Safari do not carry over to the icon.'
+            ),
+            T(
+              '网页、手册和动作模型约占 75 MB。视频和训练记录与这份缓存分开。移除离线文件不删除训练记录。',
+              'The page, manual and model take about 75 MB. This cache is separate from your clips and season. Removing offline files leaves your records intact.'
             ),
             T(
               '使用可用的 HTTPS 独立页面。应用内浏览器、嵌入页、隐私模式、登录验证或很小的存储空间可能让缓存失败。',
@@ -413,7 +447,7 @@ export function chapters() {
             '若浏览器阻止了离线功能，联网打开和本机分析仍可分开使用。',
             'If caching is unavailable, open the page while connected. The clip is still processed locally.'
           )
-        ),
+        )]),
     c(
       'trouble',
       T('打不开视频或分析停住了？', 'What if the clip or analysis fails?'),

@@ -831,8 +831,8 @@ async function offline(action) {
         '<p>' +
         (action === 'install'
           ? T(
-              '出发前试着断网重开这个网址，确认这台设备能用。',
-              'Try reopening this address offline before leaving.'
+              '出发前打开飞行模式，关掉再重新打开，确认能用。',
+              'Before leaving, turn on airplane mode, close this and open it again to check.'
             )
           : T('本机雪季记录没有改变。', 'Your saved runs are unchanged.')) +
         '</p>' +

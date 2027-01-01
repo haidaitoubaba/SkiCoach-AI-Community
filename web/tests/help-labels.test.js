@@ -14,7 +14,7 @@ const app = readdirSync(dir)
   .map((f) => readFileSync(new URL(f, dir), 'utf8'))
   .join('\n')
 // Names from the phone's own system, and words quoted for another reason.
-const notControls = new Set(['照片', '我的 iPhone', '选取文件'])
+const notControls = new Set(['照片', '我的 iPhone', '选取文件', '查看更多', '添加到主屏幕', '作为网页 App 打开', '添加', '更多', '安装并创建快捷方式', '安装'])
 const quoted = (text, open, close) => [...text.matchAll(new RegExp(open + '([^' + open + close + ']{2,24})' + close, 'g'))].map((m) => m[1])
 
 test('every control the help names in quotes exists in the app', () => {
