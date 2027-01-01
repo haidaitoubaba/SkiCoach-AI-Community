@@ -1,6 +1,8 @@
 import { T, button } from './ui.js'
 import { issue } from './math.js'
 
+// Only Safari on iPhone and iPad reports false here: a page that is not running from a home-screen icon.
+const inMobileSafari = navigator.standalone === false && navigator.maxTouchPoints > 0
 const scope = new URL('./', location.href).href
 const file = new URL('offline.js', scope).href
 const ours = (reg) =>
@@ -40,24 +42,33 @@ export async function offlinePanel() {
       : T('离线使用', 'Use offline')
   const info = incomplete
     ? T(
-        '请联网后点“修复离线文件”，再断网重开网址。已保存的训练记录不会被替换。',
+        '请联网后点“修复离线文件”，再断网重新打开试一次。已保存的训练记录不会被替换。',
         'Reconnect and choose Repair offline files. Test again without a connection. Saved runs will stay in place.'
       )
     : ready
       ? T(
-          '出发前先断网重开这个网址，确认能用。清除浏览器数据会移除离线文件。',
-          'Try reopening this address without a connection before leaving. Clearing browser data will remove offline files.'
+          '出发前先打开飞行模式，关掉再重新打开，确认能用。清除浏览器数据会移除离线文件。',
+          'Before leaving, turn on airplane mode, close this and open it again to check. Clearing browser data will remove offline files.'
         )
       : T(
-          '联网时把网页、手册和分析模型存到本机，约 62 MB。下次仍从这个网址进入，提前把相册原片下载到本机。',
-          'Store the page, manual and model locally while online, about 62 MB. Use this same address later and keep your original video available locally.'
+          '联网时把网页、手册和分析模型存到本机，约 75 MB。以后用同样的方式打开。视频要提前下载到本机。',
+          'While connected, store the page, manual and model on this device, about 75 MB. Open it the same way later, and download your videos to this device first.'
         )
   return {
     title,
     body:
       '<p>' +
       info +
-      '</p><p class="caption">' +
+      '</p>' +
+      (inMobileSafari
+        ? '<p>' +
+          T(
+            '想从主屏幕图标使用，请先添加图标，再从图标里准备。图标和 Safari 的离线文件是分开的。',
+            'To use the home screen icon, add it first and prepare the files there. The icon and Safari keep separate offline files.'
+          ) +
+          '</p>'
+        : '') +
+      '<p class="caption">' +
       T('离线文件不含你的视频和训练记录。', 'Your recordings and training history are separate.') +
       '</p><div class="actions">' +
       button(

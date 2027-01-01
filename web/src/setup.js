@@ -136,7 +136,7 @@ export function setupPage(s) {
     '<p class="caption">' +
     (singleFile
       ? T('会自动找到在滑的那个人。视频留在本机。', 'It finds the skier by itself. Your video stays here.')
-      : T('会自动找到在滑的那个人。第一次用要下载 45 到 60 MB 的识别工具，之后断网也能用。视频留在本机。', 'It finds the skier by itself. The first run downloads 45 to 60 MB of recognition tools, which then work offline. Your video stays here.')) +
+      : T('会自动找到在滑的那个人。第一次用要下载 45 到 60 MB 的识别工具。想断网使用，请先点页面底部的“离线使用”。视频留在本机。', 'It finds the skier by itself. The first run downloads 45 to 60 MB of recognition tools. To work without a signal, set up Use offline at the bottom of the page first. Your video stays here.')) +
     '</p></div>' +
     '<div class="target-note"><div class="between"><b>' +
     T('画面里有好几个人在滑？暂停后点一下自己', 'Several skiers in view? Pause and tap yourself') +
